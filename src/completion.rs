@@ -135,10 +135,11 @@ pub fn nxd_function_completion_items(
                 };
 
                 CompletionItem {
-                    label: function.name,
+                    label: function.name.clone(),
                     kind: Some(CompletionItemKind::FUNCTION),
                     detail: Some(detail),
                     sort_text: Some(sort_text),
+                    insert_text: Some(format!("{}(", function.name)),
                     ..CompletionItem::default()
                 }
             })
