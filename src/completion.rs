@@ -1,7 +1,8 @@
 use nxd_language::frontend::completion::{
     LanguageCompletionKind, ScopeCompletionKind, completion_type_compatible, completion_words,
-    expected_binary_type_at_position, function_completion_words, member_completion_words,
-    object_initializer_completion_words, scope_completion_words,
+    expected_binary_type_at_position, expected_call_argument_type_at_position,
+    function_completion_words, member_completion_words, object_initializer_completion_words,
+    scope_completion_words,
 };
 use tower_lsp_server::ls_types::{CompletionItem, CompletionItemKind};
 
@@ -63,7 +64,8 @@ pub fn nxd_scope_completion_items(
     line: u32,
     column: u32,
 ) -> Option<Vec<CompletionItem>> {
-    let expected_type = expected_binary_type_at_position(source, line, column);
+    let expected_type = expected_call_argument_type_at_position(source, line, column)
+        .or_else(|| expected_binary_type_at_position(source, line, column));
 
     scope_completion_words(source, line, column).map(|items| {
         items
