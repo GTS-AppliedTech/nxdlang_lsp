@@ -1,6 +1,7 @@
 use crate::completion::{
     nxd_completion_items, nxd_function_completion_items, nxd_member_completion_items,
-    nxd_object_initializer_completion_items, nxd_scope_completion_items,
+    nxd_object_initializer_completion_items, nxd_operator_completion_items,
+    nxd_scope_completion_items,
 };
 use crate::diagnostics::language_diagnostic_to_lsp;
 use crate::documents::DocumentStore;
@@ -119,6 +120,7 @@ impl LanguageServer for Backend {
 
         let items: Vec<CompletionItem> = nxd_member_completion_items(&source, line, column)
             .or_else(|| nxd_object_initializer_completion_items(&source, line, column))
+            .or_else(|| nxd_operator_completion_items(&source, line, column))
             .unwrap_or_else(|| {
                 let expected_type = expected_call_argument_type_at_position(&source, line, column)
                     .or_else(|| expected_binary_type_at_position(&source, line, column));

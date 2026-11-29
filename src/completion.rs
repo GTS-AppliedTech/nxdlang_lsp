@@ -2,7 +2,7 @@ use nxd_language::frontend::completion::{
     LanguageCompletionKind, ScopeCompletionKind, completion_type_compatible, completion_words,
     expected_binary_type_at_position, expected_call_argument_type_at_position,
     function_completion_words, member_completion_words, object_initializer_completion_words,
-    scope_completion_words,
+    operator_expected_at_position, scope_completion_words,
 };
 use tower_lsp_server::ls_types::{CompletionItem, CompletionItemKind};
 
@@ -147,4 +147,26 @@ pub fn nxd_function_completion_items(
             })
             .collect()
     })
+}
+
+pub fn nxd_operator_completion_items(
+    source: &str,
+    line: u32,
+    column: u32,
+) -> Option<Vec<CompletionItem>> {
+    if !operator_expected_at_position(source, line, column) {
+        return None;
+    }
+
+    let items = completion_words()
+        .into_iter()
+        .filter(|item| matches!(item.kind, LanguageCompletionKind::Operator))
+        .map(|item| CompletionItem {
+            label: item.name,
+            kind: Some(CompletionItemKind::OPERATOR),
+            ..CompletionItem::default()
+        })
+        .collect();
+
+    Some(items)
 }
