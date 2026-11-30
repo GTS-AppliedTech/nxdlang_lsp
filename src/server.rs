@@ -54,7 +54,12 @@ impl LanguageServer for Backend {
             Some(TextDocumentSyncCapability::Kind(TextDocumentSyncKind::FULL));
 
         result.capabilities.completion_provider = Some(CompletionOptions {
-            trigger_characters: Some(vec![".".to_string(), "(".to_string(), ",".to_string()]),
+            trigger_characters: Some(vec![
+                ".".to_string(),
+                "(".to_string(),
+                ",".to_string(),
+                " ".to_string(),
+            ]),
             ..CompletionOptions::default()
         });
 
