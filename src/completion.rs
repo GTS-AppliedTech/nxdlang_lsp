@@ -158,9 +158,17 @@ pub fn nxd_operator_completion_items(
         return None;
     }
 
+    let expected_type = expected_call_argument_type_at_position(source, line, column);
+
+    let numeric_context = matches!(expected_type.as_deref(), Some("int" | "float"));
+
     let items = completion_words()
         .into_iter()
-        .filter(|item| matches!(item.kind, LanguageCompletionKind::Operator))
+        .filter(|item| {
+            matches!(item.kind, LanguageCompletionKind::Operator)
+                && (!numeric_context
+                    || matches!(item.name.as_str(), "ADD" | "SUB" | "MUL" | "DIV" | "MOD"))
+        })
         .map(|item| CompletionItem {
             label: item.name,
             kind: Some(CompletionItemKind::OPERATOR),
