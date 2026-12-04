@@ -2,7 +2,7 @@ use nxd_language::frontend::completion::{
     LanguageCompletionKind, ScopeCompletionKind, completion_type_compatible, completion_words,
     expected_binary_type_at_position, expected_call_argument_type_at_position,
     function_completion_words, member_completion_words, object_initializer_completion_words,
-    operator_expected_at_position, scope_completion_words,
+    operator_expected_at_position, operator_left_operand_type_at_position, scope_completion_words,
 };
 use tower_lsp_server::ls_types::{CompletionItem, CompletionItemKind};
 
@@ -162,12 +162,21 @@ pub fn nxd_operator_completion_items(
 
     let numeric_context = matches!(expected_type.as_deref(), Some("int" | "float"));
 
+    let operand_type = operator_left_operand_type_at_position(source, line, column);
+
+    let boolean_context = operand_type.as_deref() == Some("bool");
+
     let items = completion_words()
         .into_iter()
         .filter(|item| {
             matches!(item.kind, LanguageCompletionKind::Operator)
-                && (!numeric_context
-                    || matches!(item.name.as_str(), "ADD" | "SUB" | "MUL" | "DIV" | "MOD"))
+                && if boolean_context {
+                    matches!(item.name.as_str(), "AND" | "EQ" | "NEQ" | "OR")
+                } else if numeric_context {
+                    matches!(item.name.as_str(), "ADD" | "SUB" | "MUL" | "DIV" | "MOD")
+                } else {
+                    true
+                }
         })
         .map(|item| CompletionItem {
             label: item.name,
