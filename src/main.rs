@@ -3,6 +3,7 @@ mod diagnostics;
 mod documents;
 mod hover;
 mod server;
+mod highlighting;
 
 use tower_lsp_server::{LspService, Server};
 
