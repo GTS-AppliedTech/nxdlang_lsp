@@ -158,22 +158,41 @@ pub fn nxd_operator_completion_items(
         return None;
     }
 
-    let expected_type = expected_call_argument_type_at_position(source, line, column);
+    let operand_type = operator_left_operand_type_at_position(source, line, column)
+        .or_else(|| expected_call_argument_type_at_position(source, line, column));
 
-    let numeric_context = matches!(expected_type.as_deref(), Some("int" | "float"));
-
-    let operand_type = operator_left_operand_type_at_position(source, line, column);
+    let numeric_context = matches!(operand_type.as_deref(), Some("int" | "float"));
 
     let boolean_context = operand_type.as_deref() == Some("bool");
+
+    let string_context = operand_type.as_deref() == Some("string");
 
     let items = completion_words()
         .into_iter()
         .filter(|item| {
             matches!(item.kind, LanguageCompletionKind::Operator)
                 && if boolean_context {
-                    matches!(item.name.as_str(), "AND" | "EQ" | "NEQ" | "OR")
+                    matches!(
+                        item.name.as_str(),
+                        "AND" | "OR" | "EQ" | "NEQ" | "GT" | "GTE" | "LT" | "LTE"
+                    )
                 } else if numeric_context {
-                    matches!(item.name.as_str(), "ADD" | "SUB" | "MUL" | "DIV" | "MOD")
+                    matches!(
+                        item.name.as_str(),
+                        "ADD"
+                            | "SUB"
+                            | "MUL"
+                            | "DIV"
+                            | "MOD"
+                            | "EQ"
+                            | "NEQ"
+                            | "GT"
+                            | "GTE"
+                            | "LT"
+                            | "LTE"
+                    )
+                } else if string_context {
+                    matches!(item.name.as_str(), "EQ" | "NEQ")
                 } else {
                     true
                 }
