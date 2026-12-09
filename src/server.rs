@@ -5,6 +5,7 @@ use crate::completion::{
 };
 use crate::diagnostics::language_diagnostic_to_lsp;
 use crate::documents::DocumentStore;
+use crate::highlighting::{nxd_semantic_tokens, semantic_tokens_legend};
 use crate::hover::hover_info_to_lsp;
 
 use nxd_language::diagnostics::validation::validate_source;
@@ -64,6 +65,15 @@ impl LanguageServer for Backend {
         });
 
         result.capabilities.hover_provider = Some(HoverProviderCapability::Simple(true));
+
+        result.capabilities.semantic_tokens_provider = Some(
+            SemanticTokensServerCapabilities::SemanticTokensOptions(SemanticTokensOptions {
+                legend: semantic_tokens_legend(),
+                full: Some(SemanticTokensFullOptions::Bool(true)),
+                range: None,
+                ..SemanticTokensOptions::default()
+            }),
+        );
 
         Ok(result)
     }
@@ -159,5 +169,20 @@ impl LanguageServer for Backend {
         let info = hover_at(&source, position.line + 1, position.character + 1);
 
         Ok(info.map(hover_info_to_lsp))
+    }
+
+    async fn semantic_tokens_full(
+        &self,
+        params: SemanticTokensParams,
+    ) -> Result<Option<SemanticTokensResult>> {
+        let uri = params.text_document.uri;
+
+        let Some(source) = self.documents.get(&uri).await else {
+            return Ok(None);
+        };
+
+        let tokens = nxd_semantic_tokens(&source);
+
+        Ok(Some(SemanticTokensResult::Tokens(tokens)))
     }
 }
