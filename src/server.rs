@@ -38,7 +38,7 @@ impl Backend {
         let diagnostics = validation
             .diagnostics
             .iter()
-            .map(language_diagnostic_to_lsp)
+            .map(|diagnostic| language_diagnostic_to_lsp(diagnostic, source))
             .collect();
 
         self.client

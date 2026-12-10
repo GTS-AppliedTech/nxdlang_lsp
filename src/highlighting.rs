@@ -16,7 +16,7 @@ pub fn semantic_tokens_legend() -> SemanticTokensLegend {
     }
 }
 
-fn utf16_column(line: &str, scalar_column: u32) -> u32 {
+pub(crate) fn utf16_column(line: &str, scalar_column: u32) -> u32 {
     line.chars()
         .take(scalar_column.saturating_sub(1) as usize)
         .map(|ch| ch.len_utf16() as u32)
