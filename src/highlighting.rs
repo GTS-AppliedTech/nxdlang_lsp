@@ -10,6 +10,7 @@ pub fn semantic_tokens_legend() -> SemanticTokensLegend {
             SemanticTokenType::PARAMETER,
             SemanticTokenType::FUNCTION,
             SemanticTokenType::TYPE,
+            SemanticTokenType::NAMESPACE,
         ],
         token_modifiers: vec![SemanticTokenModifier::READONLY],
     }
@@ -41,6 +42,7 @@ pub fn nxd_semantic_tokens(source: &str) -> SemanticTokens {
             SemanticTokenKind::Parameter => (1, 0),
             SemanticTokenKind::Function => (2, 0),
             SemanticTokenKind::Type => (3, 0),
+            SemanticTokenKind::Module => (4, 0),
         };
 
         let delta_line = line - previous_line;
