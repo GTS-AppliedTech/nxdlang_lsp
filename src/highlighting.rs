@@ -16,8 +16,17 @@ pub fn semantic_tokens_legend() -> SemanticTokensLegend {
     }
 }
 
+fn utf16_column(line: &str, scalar_column: u32) -> u32 {
+    line.chars()
+        .take(scalar_column.saturating_sub(1) as usize)
+        .map(|ch| ch.len_utf16() as u32)
+        .sum()
+}
+
 pub fn nxd_semantic_tokens(source: &str) -> SemanticTokens {
     let mut tokens = collect_semantic_tokens(source);
+
+    let lines: Vec<&str> = source.lines().collect();
 
     tokens.sort_by_key(|token| (token.span.line, token.span.column));
 
@@ -28,9 +37,16 @@ pub fn nxd_semantic_tokens(source: &str) -> SemanticTokens {
 
     for token in tokens {
         let line = token.span.line.saturating_sub(1);
-        let column = token.span.column.saturating_sub(1);
 
-        let length = token.span.end_column.saturating_sub(token.span.column);
+        let Some(line_text) = lines.get(line as usize) else {
+            continue;
+        };
+
+        let column = utf16_column(line_text, token.span.column);
+
+        let end_column = utf16_column(line_text, token.span.end_column);
+
+        let length = end_column.saturating_sub(column);
 
         if length == 0 {
             continue;
@@ -68,5 +84,55 @@ pub fn nxd_semantic_tokens(source: &str) -> SemanticTokens {
     SemanticTokens {
         result_id: None,
         data,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn converts_unicode_scalar_columns_to_utf16() {
+        let line = "ABC😀VALUE";
+
+        assert_eq!(utf16_column(line, 1), 0);
+        assert_eq!(utf16_column(line, 4), 3);
+        assert_eq!(utf16_column(line, 5), 5);
+        assert_eq!(utf16_column(line, 10), 10);
+    }
+
+    #[test]
+    fn encodes_semantic_tokens_after_unicode() {
+        let source = concat!(
+            "MODULE TEST\n",
+            "FUNC MAIN():\n",
+            "    LET VALUE SET 100\n",
+            "    LET MESSAGE SET \"😀\" ADD VALUE\n",
+        );
+
+        let tokens = nxd_semantic_tokens(source);
+
+        assert!(!tokens.data.is_empty());
+
+        let mut line = 0;
+        let mut column = 0;
+        let mut found = false;
+
+        for token in &tokens.data {
+            line += token.delta_line;
+
+            if token.delta_line == 0 {
+                column += token.delta_start;
+            } else {
+                column = token.delta_start;
+            }
+
+            if line == 3 && token.token_type == 0 && column == 29 {
+                found = true;
+                break;
+            }
+        }
+
+        assert!(found, "Expected VALUE at UTF-16 column 29");
     }
 }
