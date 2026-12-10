@@ -135,4 +135,19 @@ mod tests {
 
         assert!(found, "Expected VALUE at UTF-16 column 29");
     }
+
+    #[test]
+    fn encodes_semantic_tokens_with_crlf() {
+        let source = concat!(
+            "MODULE TEST\r\n",
+            "FUNC MAIN():\r\n",
+            "    LET VALUE SET 100\r\n",
+        );
+
+        let tokens = nxd_semantic_tokens(source);
+
+        assert!(tokens.data.iter().any(|token| {
+            token.token_type == 0 && token.delta_line == 1 && token.delta_start == 8
+        }));
+    }
 }
