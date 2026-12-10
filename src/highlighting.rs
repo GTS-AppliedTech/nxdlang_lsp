@@ -23,6 +23,24 @@ pub(crate) fn utf16_column(line: &str, scalar_column: u32) -> u32 {
         .sum()
 }
 
+pub(crate) fn scalar_column(line: &str, utf16_column: u32) -> u32 {
+    let mut utf16_offset = 0;
+    let mut scalar_offset = 0;
+
+    for ch in line.chars() {
+        let next_offset = utf16_offset + ch.len_utf16() as u32;
+
+        if next_offset > utf16_column {
+            break;
+        }
+
+        utf16_offset = next_offset;
+        scalar_offset += 1;
+    }
+
+    scalar_offset + 1
+}
+
 pub fn nxd_semantic_tokens(source: &str) -> SemanticTokens {
     let mut tokens = collect_semantic_tokens(source);
 
@@ -149,5 +167,15 @@ mod tests {
         assert!(tokens.data.iter().any(|token| {
             token.token_type == 0 && token.delta_line == 1 && token.delta_start == 8
         }));
+    }
+
+    #[test]
+    fn converts_utf16_columns_to_unicode_scalars() {
+        let line = "ABC😀VALUE";
+
+        assert_eq!(scalar_column(line, 0), 1);
+        assert_eq!(scalar_column(line, 3), 4);
+        assert_eq!(scalar_column(line, 5), 5);
+        assert_eq!(scalar_column(line, 10), 10);
     }
 }

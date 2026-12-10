@@ -5,7 +5,7 @@ use crate::completion::{
 };
 use crate::diagnostics::language_diagnostic_to_lsp;
 use crate::documents::DocumentStore;
-use crate::highlighting::{nxd_semantic_tokens, semantic_tokens_legend};
+use crate::highlighting::{nxd_semantic_tokens, scalar_column, semantic_tokens_legend};
 use crate::hover::hover_info_to_lsp;
 
 use nxd_language::diagnostics::validation::validate_source;
@@ -131,7 +131,12 @@ impl LanguageServer for Backend {
         };
 
         let line = position.line + 1;
-        let column = position.character + 1;
+
+        let Some(line_text) = source.lines().nth(position.line as usize) else {
+            return Ok(None);
+        };
+
+        let column = scalar_column(line_text, position.character);
 
         let items: Vec<CompletionItem> = nxd_member_completion_items(&source, line, column)
             .or_else(|| nxd_object_initializer_completion_items(&source, line, column))
@@ -166,7 +171,15 @@ impl LanguageServer for Backend {
             return Ok(None);
         };
 
-        let info = hover_at(&source, position.line + 1, position.character + 1);
+        let line = position.line + 1;
+
+        let Some(line_text) = source.lines().nth(position.line as usize) else {
+            return Ok(None);
+        };
+
+        let column = scalar_column(line_text, position.character);
+
+        let info = hover_at(&source, line, column);
 
         Ok(info.map(hover_info_to_lsp))
     }
