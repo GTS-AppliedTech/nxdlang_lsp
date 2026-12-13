@@ -1,0 +1,30 @@
+%YAML 1.2
+---
+name: NXD
+file_extensions:
+  - nxd
+scope: source.nxd
+
+contexts:
+  main:
+    - match: '\b(MODULE|FUNC|RETURN|LET|CONST|SET|ASYNC|TASK|CHANNEL|SYNC)\b'
+      scope: keyword.control.nxd
+
+    - match: '\b(ADD|SUB|MUL|DIV|PIPE|MOVE|TO|AWAIT|SPAWN|SEND|RECV)\b'
+      scope: keyword.operator.nxd
+
+    - match: '\b(int|float|string|bool)\b'
+      scope: storage.type.nxd
+
+    - match: '\b\d+(\.\d+)?\b'
+      scope: constant.numeric.nxd
+
+    - match: '"'
+      push: string
+
+  string:
+    - meta_scope: string.quoted.double.nxd
+    - match: '\\.'
+      scope: constant.character.escape.nxd
+    - match: '"'
+      pop: true

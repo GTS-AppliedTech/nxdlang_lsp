@@ -1,0 +1,7 @@
+{
+    "nxdlang_lsp": {
+        "enabled": true,
+        "command": ["nxdlang_lsp"],
+        "selector": "source.nxd"
+    }
+}
