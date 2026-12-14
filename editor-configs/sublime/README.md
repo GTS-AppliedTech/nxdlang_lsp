@@ -100,4 +100,37 @@ Preserve any existing settings.
 
 Open a file ending in .nxd.
 
-The LSP package
+The LSP package should automatically start nxdlang_lsp
+when the NXD syntax is active.
+
+## Features
+
+- NXD syntax highlighting
+- Compiler-backed diagnostics
+- Diagnostic hover
+- Symbol hover
+- Context-aware completion
+- Semantic highlighting
+
+## Troubleshooting
+
+If the language server does not start:
+
+1. Confirm that nxdlang_lsp is installed.
+2. Confirm that its directory is included in PATH.
+3. Confirm that the file syntax is NXD, not Plain Text.
+4. Confirm that the LSP server configuration is enabled.
+5. Open LSP: Toggle Log Panel to inspect communication.
+
+The NXD language server must be able to communicate
+through standard input and output.
+
+## Architecture
+
+The Sublime Text integration does not implement NXD
+language semantics independently.
+
+nxdlang_lsp provides editor-neutral language services.
+
+nxd_language remains the authoritative compiler and
+semantic analysis implementation.
