@@ -1,0 +1,92 @@
+==================
+Module declaration
+==================
+
+MODULE TEST
+
+---
+
+(source_file
+  (module_declaration
+    (identifier)))
+
+
+==================
+Function with typed parameters
+==================
+
+FUNC CALCULATE(X: float, Y: float)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type))
+      (parameter
+        (identifier)
+        (type)))))
+
+==================
+Function with statements
+==================
+
+FUNC CALCULATE(X: float, Y: float):
+    LET TOTAL SET 100
+    CONST TAX SET 9.75
+    RETURN TOTAL
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type))
+      (parameter
+        (identifier)
+        (type)))
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (const_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier))))))
+
+==================
+Consecutive functions
+==================
+
+FUNC FIRST():
+    LET VALUE SET 100
+
+FUNC SECOND():
+    RETURN VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))))
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (return_statement
+          (identifier))))))
