@@ -1,0 +1,167 @@
+==================
+Multiple statements at same indentation
+==================
+
+FUNC TEST():
+  LET FIRST SET 1
+  LET SECOND SET 2
+  RETURN FIRST
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier))))))
+
+==================
+Dedentation between functions
+==================
+
+FUNC FIRST():
+    LET VALUE SET 100
+    RETURN VALUE
+FUNC SECOND():
+  LET RESULT SET 200
+  RETURN RESULT
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier)))))
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier))))))
+
+==================
+Blank lines inside function block
+==================
+
+FUNC TEST():
+  LET FIRST SET 10
+
+  LET SECOND SET 20
+
+  RETURN FIRST
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier))))))
+
+==================
+Function block ending at EOF
+==================
+
+FUNC TEST():
+  LET VALUE SET 42
+  RETURN VALUE
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier))))))
+
+==================
+Different indentation widths
+==================
+
+FUNC FIRST():
+ LET VALUE SET 10
+ RETURN VALUE
+FUNC SECOND():
+     LET RESULT SET 20
+     RETURN RESULT
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier)))))
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier))))))
+
+==================
+Tab indentation
+==================
+
+FUNC TEST():
+	LET VALUE SET 10
+	RETURN VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (number)))
+      (statement
+        (return_statement
+          (identifier))))))
