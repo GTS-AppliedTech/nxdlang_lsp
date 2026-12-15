@@ -102,7 +102,57 @@ bool tree_sitter_nxd_external_scanner_scan(
     TSLexer *lexer,
     const bool *valid_symbols
 ) {
-    (void)payload;
+    Scanner *scanner = payload;
+
+    if (scanner == NULL || scanner->depth == 0) {
+        return false;
+    }
+
+    uint32_t current_indent =
+        scanner->indent_stack[scanner->depth - 1];
+
+    if (valid_symbols[INDENT]) {
+        uint32_t next_indent = measure_indentation(lexer);
+
+        if (next_indent > current_indent &&
+            scanner->depth < MAX_INDENT_DEPTH &&
+            lexer->lookahead != '\n' &&
+            lexer->lookahead != '\r' &&
+            !lexer->eof(lexer)) {
+
+            scanner->indent_stack[scanner->depth++] = next_indent;
+
+            lexer->mark_end(lexer);
+            lexer->result_symbol = INDENT;
+
+            return true;
+        }
+    }
+
+    if (valid_symbols[DEDENT] && scanner->depth > 1) {
+        uint32_t next_indent;
+
+        if (lexer->eof(lexer)) {
+            next_indent = 0;
+        } else {
+            next_indent = measure_indentation(lexer);
+
+            // Do not dedent on blank lines.
+            if (lexer->lookahead == '\n' ||
+                lexer->lookahead == '\r') {
+                return false;
+            }
+        }
+
+        if (next_indent < current_indent) {
+            scanner->depth--;
+
+            lexer->mark_end(lexer);
+            lexer->result_symbol = DEDENT;
+
+            return true;
+        }
+    }
 
     if (valid_symbols[NEWLINE]) {
         if (lexer->lookahead == '\r') {
