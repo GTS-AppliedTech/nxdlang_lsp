@@ -8,7 +8,8 @@
 enum TokenType {
     NEWLINE,
     INDENT,
-    DEDENT
+    DEDENT,
+    EOF_TOKEN
 };
 
 #define MAX_INDENT_DEPTH 256
@@ -108,6 +109,35 @@ bool tree_sitter_nxd_external_scanner_scan(
         return false;
     }
 
+    if (valid_symbols[EOF_TOKEN] &&
+        lexer->eof(lexer) &&
+        scanner->depth == 1) {
+
+        lexer->mark_end(lexer);
+        lexer->result_symbol = EOF_TOKEN;
+        return true;
+    }
+
+        if (valid_symbols[NEWLINE]) {
+        if (lexer->lookahead == '\r') {
+            lexer->advance(lexer, false);
+
+            if (lexer->lookahead == '\n') {
+                lexer->advance(lexer, false);
+            }
+
+            lexer->mark_end(lexer);
+            lexer->result_symbol = NEWLINE;
+            return true;
+        }
+            if (lexer->lookahead == '\n') {
+        lexer->advance(lexer, false);
+        lexer->mark_end(lexer);
+        lexer->result_symbol = NEWLINE;
+        return true;
+    }
+    }
+
     uint32_t current_indent =
         scanner->indent_stack[scanner->depth - 1];
 
@@ -150,27 +180,6 @@ bool tree_sitter_nxd_external_scanner_scan(
             lexer->mark_end(lexer);
             lexer->result_symbol = DEDENT;
 
-            return true;
-        }
-    }
-
-    if (valid_symbols[NEWLINE]) {
-        if (lexer->lookahead == '\r') {
-            lexer->advance(lexer, false);
-
-            if (lexer->lookahead == '\n') {
-                lexer->advance(lexer, false);
-            }
-
-            lexer->mark_end(lexer);
-            lexer->result_symbol = NEWLINE;
-            return true;
-        }
-
-        if (lexer->lookahead == '\n') {
-            lexer->advance(lexer, false);
-            lexer->mark_end(lexer);
-            lexer->result_symbol = NEWLINE;
             return true;
         }
     }

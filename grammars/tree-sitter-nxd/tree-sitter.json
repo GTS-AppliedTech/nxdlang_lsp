@@ -1,0 +1,16 @@
+{
+  "grammars": [
+    {
+      "name": "nxd",
+      "camelcase": "Nxd",
+      "scope": "source.nxd",
+      "file-types": ["nxd"],
+      "path": "."
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for the NXD programming language"
+  }
+}
