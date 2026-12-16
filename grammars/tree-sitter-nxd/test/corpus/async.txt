@@ -225,3 +225,71 @@ FUNC TEST()
           (timeout_expression
             target: (identifier)
             duration: (identifier)))))))
+
+==================
+TASK without arguments
+==================
+
+FUNC TEST()
+  LET RESULT SET TASK()
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (task_expression))))))
+
+==================
+TASK with AWAIT expression
+==================
+
+FUNC TEST()
+  LET RESULT SET TASK(AWAIT TASK_RESULT)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (task_expression
+            (await_expression
+              target: (identifier))))))))
+
+==================
+TASK with multiple arguments
+==================
+
+FUNC TEST()
+  LET RESULT SET TASK(AWAIT FIRST, AWAIT SECOND)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (task_expression
+            (await_expression
+              target: (identifier))
+            (await_expression
+              target: (identifier))))))))
+
+
+
+
+
+
+
+
