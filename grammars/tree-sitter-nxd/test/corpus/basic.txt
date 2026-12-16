@@ -90,3 +90,40 @@ FUNC SECOND():
       (statement
         (return_statement
           (identifier))))))
+
+==================
+Function with return type
+==================
+
+FUNC CALCULATE(): int
+  RETURN 42
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    return_type: (type)
+    (block
+      (statement
+        (return_statement
+          (number))))))
+
+==================
+Function with custom return type
+==================
+
+FUNC GET_ENGINE(): ENGINE_TYPE
+  RETURN ENGINE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    return_type: (type
+      (identifier))
+    (block
+      (statement
+        (return_statement
+          (identifier))))))
