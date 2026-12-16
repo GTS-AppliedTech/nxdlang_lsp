@@ -469,6 +469,7 @@ module.exports = grammar({
       $.task_expression,
       $.sync_expression,
       $.channel_expression,
+      $.lambda_expression,
     ),
 
     list_literal: $ => seq(
@@ -525,6 +526,18 @@ module.exports = grammar({
     )),
     ")"
     ),
+
+    lambda_expression: $ => prec.right(-3, seq(
+    "fn",
+    "(",
+    optional(seq(
+        $.identifier,
+        repeat(seq(",", $.identifier))
+    )),
+    ")",
+    "=>",
+    field("body", $._expression)
+    )),
 
     member_expression: $ => prec.left(4, seq(
     field("object", $._expression),

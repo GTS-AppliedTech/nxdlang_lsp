@@ -1,0 +1,63 @@
+==================
+Basic lambda expression
+==================
+
+FUNC TEST()
+  LET RESULT SET fn() => 42
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (lambda_expression
+            body: (number)))))))
+
+==================
+Lambda with parameters and arithmetic
+==================
+
+FUNC TEST()
+  LET RESULT SET fn(X, Y) => X ADD Y
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (lambda_expression
+            (identifier)
+            (identifier)
+            body: (binary_expression
+              left: (identifier)
+              right: (identifier))))))))
+
+==================
+Lambda with AS expression
+==================
+
+FUNC TEST()
+  LET RESULT SET fn(X) => X AS int
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (lambda_expression
+            (identifier)
+            body: (comparison_expression
+              left: (identifier))))))))
+
