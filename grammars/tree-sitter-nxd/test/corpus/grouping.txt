@@ -1,0 +1,46 @@
+==================
+Parenthesized arithmetic expression
+==================
+
+FUNC TEST()
+  LET RESULT SET (10 ADD 5) MUL 2
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (binary_expression
+            left: (parenthesized_expression
+              (binary_expression
+                left: (number)
+                right: (number)))
+            right: (number)))))))
+
+==================
+Parenthesized logical expression
+==================
+
+FUNC TEST()
+  LET RESULT SET (true OR false) AND true
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (logical_expression
+            left: (parenthesized_expression
+              (logical_expression
+                left: (boolean)
+                right: (boolean)))
+            right: (boolean)))))))
+

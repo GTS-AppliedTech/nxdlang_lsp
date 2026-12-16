@@ -470,6 +470,7 @@ module.exports = grammar({
       $.sync_expression,
       $.channel_expression,
       $.lambda_expression,
+      $.parenthesized_expression,
     ),
 
     list_literal: $ => seq(
@@ -517,7 +518,7 @@ module.exports = grammar({
 
     lowercase_name: $ => /[a-z_][a-z0-9_]*/,
 
-    call_expression: $ => seq(
+    call_expression: $ => prec(5, seq(
     field("function", $.identifier),
     "(",
     optional(seq(
@@ -525,7 +526,7 @@ module.exports = grammar({
         repeat(seq(",", $._expression))
     )),
     ")"
-    ),
+    )),
 
     lambda_expression: $ => prec.right(-3, seq(
     "fn",
@@ -538,6 +539,12 @@ module.exports = grammar({
     "=>",
     field("body", $._expression)
     )),
+
+    parenthesized_expression: $ => seq(
+    "(",
+    $._expression,
+    ")"
+    ),
 
     member_expression: $ => prec.left(4, seq(
     field("object", $._expression),
