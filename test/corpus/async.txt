@@ -186,6 +186,42 @@ FUNC TEST()
           (esc_expression
             target: (identifier)))))))
 
+==================
+TIMEOUT expression with integer duration
+==================
 
+FUNC TEST()
+  LET RESULT SET TIMEOUT TASK_HANDLE 30000
 
+---
 
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (timeout_expression
+            target: (identifier)
+            duration: (number)))))))
+
+==================
+TIMEOUT expression with duration variable
+==================
+
+FUNC TEST()
+  LET RESULT SET TIMEOUT TASK_HANDLE DURATION
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (timeout_expression
+            target: (identifier)
+            duration: (identifier)))))))
