@@ -361,3 +361,65 @@ FUNC TEST()
           (identifier)
           (channel_expression))))))
 
+==================
+CHANNEL with built-in type
+==================
+
+FUNC TEST()
+  LET RESULT SET CHANNEL(int)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (channel_expression
+            (type)))))))
+
+==================
+CHANNEL with custom type
+==================
+
+FUNC TEST()
+  LET RESULT SET CHANNEL(CUSTOM_TYPE)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (channel_expression
+            (type
+              (identifier))))))))
+
+==================
+CHANNEL with multiple types
+==================
+
+FUNC TEST()
+  LET RESULT SET CHANNEL(int, string)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (channel_expression
+            (type)
+            (type)))))))
+
+
+
+
