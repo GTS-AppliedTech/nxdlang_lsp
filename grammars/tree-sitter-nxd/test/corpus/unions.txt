@@ -1,0 +1,53 @@
+==================
+UNION with typed variants
+==================
+
+TYPE RESULT UNION:
+  SUCCESS {
+    VALUE: int
+  }
+  FAILURE {
+    MESSAGE: string
+  }
+
+---
+
+(source_file
+  (union_declaration
+    name: (identifier)
+    (union_variant
+      name: (identifier)
+      (struct_field
+        name: (identifier)
+        type: (type)))
+    (union_variant
+      name: (identifier)
+      (struct_field
+        name: (identifier)
+        type: (type)))))
+
+==================
+UNION with empty variant
+==================
+
+TYPE RESULT UNION:
+  SUCCESS {}
+  FAILURE {
+    MESSAGE: string
+  }
+
+---
+
+(source_file
+  (union_declaration
+    name: (identifier)
+    (union_variant
+      name: (identifier))
+    (union_variant
+      name: (identifier)
+      (struct_field
+        name: (identifier)
+        type: (type)))))
+
+
+

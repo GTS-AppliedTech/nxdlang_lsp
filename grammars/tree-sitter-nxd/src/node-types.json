@@ -2958,6 +2958,10 @@
         {
           "type": "struct_declaration",
           "named": true
+        },
+        {
+          "type": "union_declaration",
+          "named": true
         }
       ]
     }
@@ -3705,6 +3709,58 @@
     }
   },
   {
+    "type": "union_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "union_variant",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "union_variant",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "struct_field",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -3906,6 +3962,10 @@
   },
   {
     "type": "TYPE",
+    "named": false
+  },
+  {
+    "type": "UNION",
     "named": false
   },
   {
