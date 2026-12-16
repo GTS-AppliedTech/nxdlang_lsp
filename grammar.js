@@ -84,6 +84,7 @@ module.exports = grammar({
       $.if_statement,
       $.loop_statement,
       $.match_statement,
+      $.try_statement,
     ),
 
     let_statement: $ => seq(
@@ -151,6 +152,29 @@ module.exports = grammar({
     otherwise_clause: $ => seq(
     "OTHERWISE",
     optional(":"),
+    $._newline,
+    field("body", $.block)
+    ),
+
+    try_statement: $ => seq(
+    "TRY",
+    ":",
+    $._newline,
+    field("body", $.block),
+    optional($.catch_clause),
+    optional($.finally_clause)
+    ),
+
+    catch_clause: $ => seq(
+    "CATCH",
+    ":",
+    $._newline,
+    field("body", $.block)
+    ),
+
+    finally_clause: $ => seq(
+    "FINALLY",
+    ":",
     $._newline,
     field("body", $.block)
     ),
