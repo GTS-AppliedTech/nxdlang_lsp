@@ -296,6 +296,10 @@
         {
           "type": "SYMBOL",
           "name": "send_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "recv_statement"
         }
       ]
     },
@@ -760,6 +764,44 @@
         }
       ]
     },
+    "recv_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "RECV"
+        },
+        {
+          "type": "FIELD",
+          "name": "source",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        }
+      ]
+    },
+    "recv_expression": {
+      "type": "PREC_RIGHT",
+      "value": 3,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "RECV"
+          },
+          {
+            "type": "FIELD",
+            "name": "source",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          }
+        ]
+      }
+    },
     "spawn_expression": {
       "type": "PREC_RIGHT",
       "value": 3,
@@ -847,6 +889,10 @@
         {
           "type": "SYMBOL",
           "name": "spawn_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "recv_expression"
         }
       ]
     },
