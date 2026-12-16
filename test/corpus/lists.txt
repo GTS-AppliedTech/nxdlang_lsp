@@ -1,0 +1,106 @@
+==================
+Empty list literal
+==================
+
+FUNC TEST()
+  LET VALUES SET []
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (list_literal))))))
+
+==================
+List with multiple elements
+==================
+
+FUNC TEST()
+  LET VALUES SET [1, 2, 3]
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (list_literal
+            (number)
+            (number)
+            (number)))))))
+
+==================
+Nested list literals
+==================
+
+FUNC TEST()
+  LET VALUES SET [[1, 2], [3, 4]]
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (list_literal
+            (list_literal
+              (number)
+              (number))
+            (list_literal
+              (number)
+              (number))))))))
+
+==================
+List with trailing comma
+==================
+
+FUNC TEST()
+  LET VALUES SET [1, 2, 3,]
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (list_literal
+            (number)
+            (number)
+            (number)))))))
+
+==================
+Mixed-type list literal
+==================
+
+FUNC TEST()
+  LET VALUES SET [1, "hello", true, none]
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (list_literal
+            (number)
+            (string)
+            (boolean)
+            (none)))))))
+
