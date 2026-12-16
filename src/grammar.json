@@ -2427,8 +2427,21 @@
             "type": "FIELD",
             "name": "operator",
             "content": {
-              "type": "STRING",
-              "value": "SUB"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "SUB"
+                },
+                {
+                  "type": "STRING",
+                  "value": "BORROW"
+                },
+                {
+                  "type": "STRING",
+                  "value": "NOT"
+                }
+              ]
             }
           },
           {

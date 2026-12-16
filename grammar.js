@@ -546,7 +546,7 @@ module.exports = grammar({
     ),
 
     unary_expression: $ => prec(3, seq(
-    field("operator", "SUB"),
+    field("operator", choice("SUB", "BORROW", "NOT")),
     field("operand", choice(
         $.identifier,
         $.number,
