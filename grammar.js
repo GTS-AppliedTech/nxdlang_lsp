@@ -236,6 +236,16 @@ module.exports = grammar({
     ")"
     ),
 
+    sync_expression: $ => seq(
+    "SYNC",
+    "(",
+    optional(seq(
+        $._expression,
+        repeat(seq(",", $._expression))
+    )),
+    ")"
+    ),
+
     recv_expression: $ => prec.right(3, seq(
     "RECV",
     field("source", $._expression)
@@ -269,6 +279,7 @@ module.exports = grammar({
       $.esc_expression,
       $.timeout_expression,
       $.task_expression,
+      $.sync_expression,
     ),
 
     list_literal: $ => seq(
