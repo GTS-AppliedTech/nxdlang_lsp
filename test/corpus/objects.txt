@@ -1,0 +1,77 @@
+==================
+Basic object initialization
+==================
+
+FUNC TEST()
+  LET ENGINE SET ENGINE_CONFIG{POWER: 450}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (object_initializer
+            type: (identifier)
+            fields: (map_literal
+              (map_entry
+                key: (identifier)
+                value: (number)))))))))
+
+==================
+Object initialization with multiple fields
+==================
+
+FUNC TEST()
+  LET ENGINE SET ENGINE_CONFIG{POWER: 450, TORQUE: 600}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (object_initializer
+            type: (identifier)
+            fields: (map_literal
+              (map_entry
+                key: (identifier)
+                value: (number))
+              (map_entry
+                key: (identifier)
+                value: (number)))))))))
+
+==================
+Object initialization with list field
+==================
+
+FUNC TEST()
+  LET ENGINE SET ENGINE_CONFIG{POWER: 450, READINGS: [10, 20, 30]}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (object_initializer
+            type: (identifier)
+            fields: (map_literal
+              (map_entry
+                key: (identifier)
+                value: (number))
+              (map_entry
+                key: (identifier)
+                value: (list_literal
+                  (number)
+                  (number)
+                  (number))))))))))

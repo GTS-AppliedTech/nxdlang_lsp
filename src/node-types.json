@@ -52,6 +52,10 @@
             "named": true
           },
           {
+            "type": "object_initializer",
+            "named": true
+          },
+          {
             "type": "pipeline_expression",
             "named": true
           },
@@ -137,6 +141,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
             "named": true
           },
           {
@@ -239,6 +247,10 @@
           "named": true
         },
         {
+          "type": "object_initializer",
+          "named": true
+        },
+        {
           "type": "pipeline_expression",
           "named": true
         },
@@ -303,6 +315,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
             "named": true
           },
           {
@@ -418,6 +434,10 @@
             "named": true
           },
           {
+            "type": "object_initializer",
+            "named": true
+          },
+          {
             "type": "pipeline_expression",
             "named": true
           },
@@ -487,6 +507,10 @@
         },
         {
           "type": "number",
+          "named": true
+        },
+        {
+          "type": "object_initializer",
           "named": true
         },
         {
@@ -580,6 +604,10 @@
           "named": true
         },
         {
+          "type": "object_initializer",
+          "named": true
+        },
+        {
           "type": "pipeline_expression",
           "named": true
         },
@@ -647,6 +675,10 @@
           "named": true
         },
         {
+          "type": "object_initializer",
+          "named": true
+        },
+        {
           "type": "pipeline_expression",
           "named": true
         },
@@ -711,6 +743,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
             "named": true
           },
           {
@@ -787,6 +823,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
             "named": true
           },
           {
@@ -873,6 +913,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
             "named": true
           },
           {
@@ -969,6 +1013,10 @@
             "named": true
           },
           {
+            "type": "object_initializer",
+            "named": true
+          },
+          {
             "type": "pipeline_expression",
             "named": true
           },
@@ -997,6 +1045,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "object_initializer",
+    "named": true,
+    "fields": {
+      "fields": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "map_literal",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1096,6 +1170,10 @@
             "named": true
           },
           {
+            "type": "object_initializer",
+            "named": true
+          },
+          {
             "type": "pipeline_expression",
             "named": true
           },
@@ -1161,6 +1239,10 @@
         },
         {
           "type": "number",
+          "named": true
+        },
+        {
+          "type": "object_initializer",
           "named": true
         },
         {

@@ -117,6 +117,7 @@ module.exports = grammar({
       $.map_literal,
       $.call_expression,
       $.member_expression,
+      $.object_initializer,
     ),
 
     list_literal: $ => seq(
@@ -145,6 +146,11 @@ module.exports = grammar({
         repeat($._newline)
     )),
     "}"
+    ),
+
+    object_initializer: $ => seq(
+    field("type", $.identifier),
+    field("fields", $.map_literal)
     ),
 
     map_entry: $ => seq(
