@@ -1,0 +1,44 @@
+==================
+Basic ASYNC function
+==================
+
+ASYNC FUNC PROCESS()
+  AWAIT TASK_RESULT
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (await_statement
+          target: (identifier))))))
+
+==================
+ASYNC function with typed parameters
+==================
+
+ASYNC FUNC PROCESS(VALUE: int, DELAY: int)
+  AWAIT TASK_RESULT
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type))
+      (parameter
+        (identifier)
+        (type)))
+    (block
+      (statement
+        (await_statement
+          target: (identifier))))))
+
+
+          
+               
