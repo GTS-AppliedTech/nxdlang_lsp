@@ -53,4 +53,41 @@ FUNC TEST()
             function: (identifier))
           target: (identifier))))))
 
+==================
+Unary BORROW expression
+==================
 
+FUNC TEST()
+  LET REFERENCE SET BORROW VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (unary_expression
+            operand: (identifier)))))))
+
+
+==================
+Unary NOT expression
+==================
+
+FUNC TEST()
+  LET RESULT SET NOT true
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (unary_expression
+            operand: (boolean)))))))
