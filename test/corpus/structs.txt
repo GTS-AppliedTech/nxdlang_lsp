@@ -1,0 +1,48 @@
+==================
+STRUCT with typed fields
+==================
+
+TYPE VEHICLE STRUCT:
+  POWER: int
+  MODEL: string
+
+---
+
+(source_file
+  (struct_declaration
+    name: (identifier)
+    (struct_field
+      name: (identifier)
+      type: (type))
+    (struct_field
+      name: (identifier)
+      type: (type))))
+
+==================
+STRUCT with custom types and commas
+==================
+
+TYPE VEHICLE STRUCT:
+  POWER: int,
+  ENGINE: ENGINE_TYPE,
+  MODEL: string
+
+---
+
+(source_file
+  (struct_declaration
+    name: (identifier)
+    (struct_field
+      name: (identifier)
+      type: (type))
+    (struct_field
+      name: (identifier)
+      type: (type
+        (identifier)))
+    (struct_field
+      name: (identifier)
+      type: (type))))
+
+
+
+

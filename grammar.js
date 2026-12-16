@@ -21,6 +21,7 @@ module.exports = grammar({
     _declaration: $ => choice(
       $.module_declaration,
       $.function_declaration,
+      $.struct_declaration,
     ),
 
     module_declaration: $ => seq(
@@ -46,6 +47,27 @@ module.exports = grammar({
         $._eof
         )
     )
+    ),
+
+    struct_declaration: $ => seq(
+    "TYPE",
+    field("name", $.identifier),
+    "STRUCT",
+    ":",
+    $._newline,
+    $._indent,
+    repeat1(seq(
+        $.struct_field,
+        repeat($._newline)
+    )),
+    $._dedent
+    ),
+
+    struct_field: $ => seq(
+    field("name", $.identifier),
+    ":",
+    field("type", $.type),
+    optional(",")
     ),
 
     block: $ => seq(

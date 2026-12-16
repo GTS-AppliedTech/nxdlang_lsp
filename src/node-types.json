@@ -2909,6 +2909,10 @@
         {
           "type": "module_declaration",
           "named": true
+        },
+        {
+          "type": "struct_declaration",
+          "named": true
         }
       ]
     }
@@ -3090,6 +3094,58 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "struct_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "struct_field",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "struct_field",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3772,6 +3828,10 @@
     "named": false
   },
   {
+    "type": "STRUCT",
+    "named": false
+  },
+  {
     "type": "SUB",
     "named": false
   },
@@ -3793,6 +3853,10 @@
   },
   {
     "type": "TRY",
+    "named": false
+  },
+  {
+    "type": "TYPE",
     "named": false
   },
   {
