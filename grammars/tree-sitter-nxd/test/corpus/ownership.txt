@@ -1,0 +1,56 @@
+==================
+CLONE statement
+==================
+
+FUNC TEST()
+  CLONE SOURCE TO TARGET
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (clone_statement
+          source: (identifier)
+          target: (identifier))))))
+
+==================
+MOVE statement
+==================
+
+FUNC TEST()
+  MOVE SOURCE TO TARGET
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (move_statement
+          source: (identifier)
+          target: (identifier))))))
+
+==================
+MOVE with function call source
+==================
+
+FUNC TEST()
+  MOVE GET_VALUE() TO TARGET
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (move_statement
+          source: (call_expression
+            function: (identifier))
+          target: (identifier))))))
+
+
