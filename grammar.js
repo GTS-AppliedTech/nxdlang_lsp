@@ -25,6 +25,7 @@ module.exports = grammar({
       $.enum_declaration,
       $.union_declaration,
       $.trait_declaration,
+      $.impl_declaration,
     ),
 
     module_declaration: $ => seq(
@@ -142,6 +143,35 @@ module.exports = grammar({
     )),
     ")",
     optional(seq(":", $.type))
+    ),
+
+    impl_declaration: $ => seq(
+    "IMPL",
+    field("trait", $.identifier),
+    "FOR",
+    field("target", $.identifier),
+    ":",
+    $._newline,
+    $._indent,
+    repeat1(seq(
+        $.impl_method,
+        repeat($._newline)
+    )),
+    $._dedent
+    ),
+
+    impl_method: $ => seq(
+    "FUNC",
+    field("name", $.identifier),
+    "(",
+    optional(seq(
+        $.identifier,
+        repeat(seq(",", $.identifier))
+    )),
+    ")",
+    optional(seq(":", $.type)),
+    $._newline,
+    field("body", $.block)
     ),
 
     block: $ => seq(

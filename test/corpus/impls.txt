@@ -1,0 +1,73 @@
+==================
+IMPL with one method
+==================
+
+IMPL VEHICLE_TRAIT FOR VEHICLE:
+  FUNC START()
+    RETURN true
+
+---
+
+(source_file
+  (impl_declaration
+    trait: (identifier)
+    target: (identifier)
+    (impl_method
+      name: (identifier)
+      body: (block
+        (statement
+          (return_statement
+            (boolean)))))))
+
+==================
+IMPL with multiple methods
+==================
+
+IMPL VEHICLE_TRAIT FOR VEHICLE:
+  FUNC START()
+    RETURN true
+  FUNC STOP()
+    RETURN false
+
+---
+
+(source_file
+  (impl_declaration
+    trait: (identifier)
+    target: (identifier)
+    (impl_method
+      name: (identifier)
+      body: (block
+        (statement
+          (return_statement
+            (boolean)))))
+    (impl_method
+      name: (identifier)
+      body: (block
+        (statement
+          (return_statement
+            (boolean)))))))
+
+==================
+IMPL with parameters and return type
+==================
+
+IMPL VEHICLE_TRAIT FOR VEHICLE:
+  FUNC SET_SPEED(SPEED, LIMIT): bool
+    RETURN true
+
+---
+
+(source_file
+  (impl_declaration
+    trait: (identifier)
+    target: (identifier)
+    (impl_method
+      name: (identifier)
+      (identifier)
+      (identifier)
+      (type)
+      body: (block
+        (statement
+          (return_statement
+            (boolean)))))))
