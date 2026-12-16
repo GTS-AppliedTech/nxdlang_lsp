@@ -3636,6 +3636,10 @@
     "named": false
   },
   {
+    "type": "ASYNC",
+    "named": false
+  },
+  {
     "type": "AWAIT",
     "named": false
   },

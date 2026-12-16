@@ -29,6 +29,7 @@ module.exports = grammar({
     ),
 
     function_declaration: $ => seq(
+    optional("ASYNC"),
     "FUNC",
     $.identifier,
     "(",
