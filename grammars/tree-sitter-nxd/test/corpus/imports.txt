@@ -1,0 +1,42 @@
+==================
+Basic IMPORT declaration
+==================
+
+IMPORT UTILITIES
+
+---
+
+(source_file
+  (import_declaration
+    path: (import_path
+      (identifier))))
+
+==================
+Dotted IMPORT path
+==================
+
+IMPORT CORE.NETWORK.HTTP
+
+---
+
+(source_file
+  (import_declaration
+    path: (import_path
+      (identifier)
+      (identifier)
+      (identifier))))
+
+==================
+IMPORT with alias
+==================
+
+IMPORT CORE.NETWORK AS NET
+
+---
+
+(source_file
+  (import_declaration
+    path: (import_path
+      (identifier)
+      (identifier))
+    alias: (identifier)))
