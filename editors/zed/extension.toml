@@ -1,0 +1,15 @@
+id = "nxd"
+name = "NXD Language"
+version = "0.1.0"
+schema_version = 1
+authors = ["GTS Applied Technologies"]
+description = "NXD language support for Zed"
+repository = "https://github.com/GTS-AppliedTech/nxdlang_lsp"
+
+[grammars.nxd]
+repository = "https://github.com/GTS-AppliedTech/nxdlang_lsp"
+rev = "19e65cabdf50243f6daa0f3e7520895e4583967e"
+
+[language_servers.nxdlang_lsp]
+name = "NXD Language Server"
+languages = ["NXD"]
