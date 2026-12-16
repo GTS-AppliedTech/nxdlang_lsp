@@ -246,6 +246,16 @@ module.exports = grammar({
     ")"
     ),
 
+    channel_expression: $ => seq(
+    "CHANNEL",
+    "(",
+    optional(seq(
+        $.type,
+        repeat(seq(",", $.type))
+    )),
+    ")"
+    ),
+
     recv_expression: $ => prec.right(3, seq(
     "RECV",
     field("source", $._expression)
@@ -280,6 +290,7 @@ module.exports = grammar({
       $.timeout_expression,
       $.task_expression,
       $.sync_expression,
+      $.channel_expression,
     ),
 
     list_literal: $ => seq(

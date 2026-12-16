@@ -994,6 +994,56 @@
         }
       ]
     },
+    "channel_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "CHANNEL"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "type"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "type"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
     "recv_expression": {
       "type": "PREC_RIGHT",
       "value": 3,
@@ -1130,6 +1180,10 @@
         {
           "type": "SYMBOL",
           "name": "sync_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "channel_expression"
         }
       ]
     },

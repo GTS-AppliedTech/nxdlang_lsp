@@ -24,6 +24,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -128,6 +132,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -229,6 +237,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -353,6 +365,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -491,6 +507,10 @@
           "named": true
         },
         {
+          "type": "channel_expression",
+          "named": true
+        },
+        {
           "type": "comparison_expression",
           "named": true
         },
@@ -620,6 +640,21 @@
     }
   },
   {
+    "type": "channel_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "comparison_expression",
     "named": true,
     "fields": {
@@ -641,6 +676,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -784,6 +823,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -900,6 +943,10 @@
           "named": true
         },
         {
+          "type": "channel_expression",
+          "named": true
+        },
+        {
           "type": "comparison_expression",
           "named": true
         },
@@ -1000,6 +1047,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -1156,6 +1207,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -1270,6 +1325,10 @@
           "named": true
         },
         {
+          "type": "channel_expression",
+          "named": true
+        },
+        {
           "type": "comparison_expression",
           "named": true
         },
@@ -1373,6 +1432,10 @@
           "named": true
         },
         {
+          "type": "channel_expression",
+          "named": true
+        },
+        {
           "type": "comparison_expression",
           "named": true
         },
@@ -1473,6 +1536,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -1585,6 +1652,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -1726,6 +1797,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -1842,6 +1917,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -1970,6 +2049,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -2168,6 +2251,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -2282,6 +2369,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -2383,6 +2474,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -2506,6 +2601,10 @@
           "named": true
         },
         {
+          "type": "channel_expression",
+          "named": true
+        },
+        {
           "type": "comparison_expression",
           "named": true
         },
@@ -2609,6 +2708,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -2704,6 +2807,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -2828,6 +2935,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -3006,6 +3117,10 @@
           "named": true
         },
         {
+          "type": "channel_expression",
+          "named": true
+        },
+        {
           "type": "comparison_expression",
           "named": true
         },
@@ -3106,6 +3221,10 @@
         },
         {
           "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "channel_expression",
           "named": true
         },
         {
@@ -3212,6 +3331,10 @@
             "named": true
           },
           {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
             "type": "comparison_expression",
             "named": true
           },
@@ -3307,6 +3430,10 @@
           },
           {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
             "named": true
           },
           {
@@ -3518,6 +3645,10 @@
   },
   {
     "type": "CATCH",
+    "named": false
+  },
+  {
+    "type": "CHANNEL",
     "named": false
   },
   {
