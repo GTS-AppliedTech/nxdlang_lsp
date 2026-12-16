@@ -113,6 +113,17 @@ module.exports = grammar({
       $.comparison_expression,
       $.logical_expression,
       $.pipeline_expression,
+      $.list_literal,
+    ),
+
+    list_literal: $ => seq(
+    "[",
+    optional(seq(
+        $._expression,
+        repeat(seq(",", $._expression)),
+        optional(",")
+    )),
+    "]"
     ),
 
     binary_expression: $ => choice(
@@ -158,7 +169,7 @@ module.exports = grammar({
         ))
     ))
     ),
-    
+
     logical_expression: $ => prec.left(-1, seq(
     field("left", $._expression),
     field("operator", choice("AND", "OR")),
