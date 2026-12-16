@@ -40,6 +40,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -148,6 +152,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -253,6 +261,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -381,6 +393,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -520,6 +536,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "lambda_expression",
           "named": true
         },
         {
@@ -721,6 +741,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -873,6 +897,10 @@
             "named": false
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -982,6 +1010,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "lambda_expression",
           "named": true
         },
         {
@@ -1130,6 +1162,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -1287,6 +1323,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -1485,6 +1525,128 @@
     }
   },
   {
+    "type": "lambda_expression",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "await_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "channel_expression",
+            "named": true
+          },
+          {
+            "type": "comparison_expression",
+            "named": true
+          },
+          {
+            "type": "esc_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "list_literal",
+            "named": true
+          },
+          {
+            "type": "logical_expression",
+            "named": true
+          },
+          {
+            "type": "map_literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "none",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
+            "named": true
+          },
+          {
+            "type": "ping_expression",
+            "named": true
+          },
+          {
+            "type": "pipeline_expression",
+            "named": true
+          },
+          {
+            "type": "recv_expression",
+            "named": true
+          },
+          {
+            "type": "spawn_expression",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "sync_expression",
+            "named": true
+          },
+          {
+            "type": "task_expression",
+            "named": true
+          },
+          {
+            "type": "timeout_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "let_statement",
     "named": true,
     "fields": {},
@@ -1522,6 +1684,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "lambda_expression",
           "named": true
         },
         {
@@ -1632,6 +1798,10 @@
           "named": true
         },
         {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
           "type": "list_literal",
           "named": true
         },
@@ -1736,6 +1906,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -1852,6 +2026,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -1997,6 +2175,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -2117,6 +2299,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -2249,6 +2435,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -2541,6 +2731,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -2659,6 +2853,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -2764,6 +2962,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -2891,6 +3093,10 @@
           "named": true
         },
         {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
           "type": "list_literal",
           "named": true
         },
@@ -2998,6 +3204,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -3097,6 +3307,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -3249,6 +3463,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -3491,6 +3709,10 @@
           "named": true
         },
         {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
           "type": "list_literal",
           "named": true
         },
@@ -3595,6 +3817,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "lambda_expression",
           "named": true
         },
         {
@@ -3705,6 +3931,10 @@
             "named": true
           },
           {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
             "type": "list_literal",
             "named": true
           },
@@ -3804,6 +4034,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
             "named": true
           },
           {
@@ -4098,6 +4332,10 @@
     "named": false
   },
   {
+    "type": "=>",
+    "named": false
+  },
+  {
     "type": "ADD",
     "named": false
   },
@@ -4335,6 +4573,10 @@
   },
   {
     "type": "float",
+    "named": false
+  },
+  {
+    "type": "fn",
     "named": false
   },
   {
