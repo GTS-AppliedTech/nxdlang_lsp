@@ -43,7 +43,7 @@ SEND message to channel
 ==================
 
 FUNC TEST()
-  SEND MESSAGE TO CHANNEL
+  SEND MESSAGE TO MESSAGE_CHANNEL
 
 ---
 
@@ -61,7 +61,7 @@ SEND arithmetic expression
 ==================
 
 FUNC TEST()
-  SEND VALUE ADD 5 TO CHANNEL
+  SEND VALUE ADD 5 TO MESSAGE_CHANNEL
 
 ---
 
@@ -81,7 +81,7 @@ RECV statement
 ==================
 
 FUNC TEST()
-  RECV CHANNEL
+  RECV MESSAGE_CHANNEL
 
 ---
 
@@ -98,7 +98,7 @@ RECV expression
 ==================
 
 FUNC TEST()
-  LET RESULT SET RECV CHANNEL
+  LET RESULT SET RECV MESSAGE_CHANNEL
 
 ---
 
@@ -343,5 +343,21 @@ FUNC TEST()
             (identifier)
             (identifier)))))))
 
+==================
+CHANNEL without arguments
+==================
 
+FUNC TEST()
+  LET RESULT SET CHANNEL()
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (channel_expression))))))
 
