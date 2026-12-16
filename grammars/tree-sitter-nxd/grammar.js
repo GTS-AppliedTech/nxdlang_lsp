@@ -85,6 +85,7 @@ module.exports = grammar({
       $.loop_statement,
       $.match_statement,
       $.try_statement,
+      $.spawn_statement,
     ),
 
     let_statement: $ => seq(
@@ -179,6 +180,16 @@ module.exports = grammar({
     field("body", $.block)
     ),
 
+    spawn_statement: $ => seq(
+    "SPAWN",
+    field("call", $.call_expression)
+    ),
+
+    spawn_expression: $ => prec.right(3, seq(
+    "SPAWN",
+    field("target", $._expression)
+    )),
+
     _expression: $ => choice(
       $.identifier,
       $.number,
@@ -195,6 +206,7 @@ module.exports = grammar({
       $.call_expression,
       $.member_expression,
       $.object_initializer,
+      $.spawn_expression,
     ),
 
     list_literal: $ => seq(
