@@ -24,6 +24,7 @@ module.exports = grammar({
       $.struct_declaration,
       $.enum_declaration,
       $.union_declaration,
+      $.trait_declaration,
     ),
 
     module_declaration: $ => seq(
@@ -114,6 +115,33 @@ module.exports = grammar({
         repeat($._newline)
     )),
     "}"
+    ),
+
+    trait_declaration: $ => seq(
+    choice(
+        seq("TYPE", field("name", $.identifier), "TRAIT"),
+        seq("TRAIT", field("name", $.identifier))
+    ),
+    ":",
+    $._newline,
+    $._indent,
+    repeat1(seq(
+        $.trait_method,
+        repeat($._newline)
+    )),
+    $._dedent
+    ),
+
+    trait_method: $ => seq(
+    "FUNC",
+    field("name", $.identifier),
+    "(",
+    optional(seq(
+        $.identifier,
+        repeat(seq(",", $.identifier))
+    )),
+    ")",
+    optional(seq(":", $.type))
     ),
 
     block: $ => seq(

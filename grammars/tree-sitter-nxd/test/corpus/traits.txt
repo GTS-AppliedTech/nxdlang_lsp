@@ -1,0 +1,61 @@
+==================
+TRAIT with method signatures
+==================
+
+TYPE VEHICLE TRAIT:
+  FUNC START()
+  FUNC STOP()
+  FUNC GET_SPEED(): float
+
+---
+
+(source_file
+  (trait_declaration
+    name: (identifier)
+    (trait_method
+      name: (identifier))
+    (trait_method
+      name: (identifier))
+    (trait_method
+      name: (identifier)
+      (type))))
+
+==================
+Standalone TRAIT declaration
+==================
+
+TRAIT VEHICLE:
+  FUNC START()
+  FUNC STOP()
+
+---
+
+(source_file
+  (trait_declaration
+    name: (identifier)
+    (trait_method
+      name: (identifier))
+    (trait_method
+      name: (identifier))))
+
+==================
+TRAIT with method parameters
+==================
+
+TRAIT VEHICLE:
+  FUNC SET_SPEED(SPEED, LIMIT)
+  FUNC GET_SPEED(): float
+
+---
+
+(source_file
+  (trait_declaration
+    name: (identifier)
+    (trait_method
+      name: (identifier)
+      (identifier)
+      (identifier))
+    (trait_method
+      name: (identifier)
+      (type))))
+
