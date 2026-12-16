@@ -110,6 +110,7 @@ module.exports = grammar({
       $.none,
       $.binary_expression,
       $.unary_expression,
+      $.comparison_expression,
     ),
 
     binary_expression: $ => choice(
@@ -134,6 +135,19 @@ module.exports = grammar({
         $.boolean,
         $.none
     ))
+    )),
+
+    comparison_expression: $ => prec.left(0, seq(
+    field("left", $._expression),
+    field("operator", choice(
+        "EQ",
+        "NEQ",
+        "GT",
+        "LT",
+        "GTE",
+        "LTE"
+    )),
+    field("right", $._expression)
     )),
 
     number: $ => /\d+(\.\d+)?/,

@@ -360,6 +360,10 @@
         {
           "type": "SYMBOL",
           "name": "unary_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "comparison_expression"
         }
       ]
     },
@@ -497,6 +501,64 @@
                   "name": "none"
                 }
               ]
+            }
+          }
+        ]
+      }
+    },
+    "comparison_expression": {
+      "type": "PREC_LEFT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "left",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "operator",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "EQ"
+                },
+                {
+                  "type": "STRING",
+                  "value": "NEQ"
+                },
+                {
+                  "type": "STRING",
+                  "value": "GT"
+                },
+                {
+                  "type": "STRING",
+                  "value": "LT"
+                },
+                {
+                  "type": "STRING",
+                  "value": "GTE"
+                },
+                {
+                  "type": "STRING",
+                  "value": "LTE"
+                }
+              ]
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "right",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
             }
           }
         ]
