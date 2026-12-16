@@ -515,62 +515,126 @@
       }
     },
     "comparison_expression": {
-      "type": "PREC_LEFT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "left",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "operator",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "EQ"
-                },
-                {
-                  "type": "STRING",
-                  "value": "NEQ"
-                },
-                {
-                  "type": "STRING",
-                  "value": "GT"
-                },
-                {
-                  "type": "STRING",
-                  "value": "LT"
-                },
-                {
-                  "type": "STRING",
-                  "value": "GTE"
-                },
-                {
-                  "type": "STRING",
-                  "value": "LTE"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_LEFT",
+          "value": 0,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "left",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expression"
                 }
-              ]
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "right",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "EQ"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "NEQ"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "GT"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "LT"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "GTE"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "LTE"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "right",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expression"
+                }
+              }
+            ]
           }
-        ]
-      }
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 0,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "left",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expression"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "AS"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "IS"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "right",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "int"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "float"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "string"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "bool"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "logical_expression": {
       "type": "PREC_LEFT",

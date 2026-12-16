@@ -1,0 +1,67 @@
+==================
+AS type conversion
+==================
+
+FUNC TEST()
+  LET RESULT SET VALUE AS float
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (identifier)))))))
+
+
+==================
+IS type check
+==================
+
+FUNC TEST()
+  LET RESULT SET VALUE IS int
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (identifier)))))))
+
+==================
+String and bool type comparisons
+==================
+
+FUNC TEST()
+  LET TEXT SET VALUE AS string
+  LET CHECK SET VALUE IS bool
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (identifier)))))))
+
+
+
+

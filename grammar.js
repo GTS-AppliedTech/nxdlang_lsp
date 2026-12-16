@@ -139,19 +139,26 @@ module.exports = grammar({
     ))
     )),
 
-    comparison_expression: $ => prec.left(0, seq(
-    field("left", $._expression),
-    field("operator", choice(
-        "EQ",
-        "NEQ",
-        "GT",
-        "LT",
-        "GTE",
-        "LTE"
+    comparison_expression: $ => choice(
+    prec.left(0, seq(
+        field("left", $._expression),
+        field("operator", choice(
+        "EQ", "NEQ", "GT", "LT", "GTE", "LTE"
+        )),
+        field("right", $._expression)
     )),
-    field("right", $._expression)
-    )),
-
+    prec.left(0, seq(
+        field("left", $._expression),
+        field("operator", choice("AS", "IS")),
+        field("right", choice(
+        "int",
+        "float",
+        "string",
+        "bool"
+        ))
+    ))
+    ),
+    
     logical_expression: $ => prec.left(-1, seq(
     field("left", $._expression),
     field("operator", choice("AND", "OR")),

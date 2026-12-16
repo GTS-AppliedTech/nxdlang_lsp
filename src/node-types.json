@@ -198,6 +198,10 @@
         "required": true,
         "types": [
           {
+            "type": "AS",
+            "named": false
+          },
+          {
             "type": "EQ",
             "named": false
           },
@@ -207,6 +211,10 @@
           },
           {
             "type": "GTE",
+            "named": false
+          },
+          {
+            "type": "IS",
             "named": false
           },
           {
@@ -232,6 +240,10 @@
             "named": true
           },
           {
+            "type": "bool",
+            "named": false
+          },
+          {
             "type": "boolean",
             "named": true
           },
@@ -240,8 +252,16 @@
             "named": true
           },
           {
+            "type": "float",
+            "named": false
+          },
+          {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "int",
+            "named": false
           },
           {
             "type": "logical_expression",
@@ -258,6 +278,10 @@
           {
             "type": "pipeline_expression",
             "named": true
+          },
+          {
+            "type": "string",
+            "named": false
           },
           {
             "type": "string",
@@ -795,6 +819,10 @@
     "named": false
   },
   {
+    "type": "AS",
+    "named": false
+  },
+  {
     "type": "CONST",
     "named": false
   },
@@ -816,6 +844,10 @@
   },
   {
     "type": "GTE",
+    "named": false
+  },
+  {
+    "type": "IS",
     "named": false
   },
   {
