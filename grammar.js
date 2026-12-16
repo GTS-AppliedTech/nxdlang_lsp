@@ -5,6 +5,7 @@ module.exports = grammar({
     $._newline,
     $._indent,
     $._dedent,
+    $._eof,
     ],
 
     extras: $ => [
@@ -12,7 +13,10 @@ module.exports = grammar({
     ],
 
   rules: {
-    source_file: $ => repeat($._declaration),
+    source_file: $ => repeat(choice(
+    $._declaration,
+    $._newline
+    )),
 
     _declaration: $ => choice(
       $.module_declaration,
@@ -31,18 +35,27 @@ module.exports = grammar({
     optional($.parameter_list),
     ")",
     optional(":"),
-    optional(seq(
+    choice(
+        seq(
         $._newline,
         $.block
-    )),
+        ),
+        seq(
+        optional($._newline),
+        $._eof
+        )
+    )
     ),
-
+    
     block: $ => seq(
     $._indent,
-    repeat1(seq(
-        $.statement,
-        optional($._newline)
+    repeat($._newline),
+    $.statement,
+    repeat(seq(
+        repeat1($._newline),
+        $.statement
     )),
+    repeat($._newline),
     $._dedent
     ),
 
@@ -85,8 +98,8 @@ module.exports = grammar({
     ),
 
     return_statement: $ => seq(
-      "RETURN",
-      optional($._expression),
+    "RETURN",
+    $._expression,
     ),
 
     _expression: $ => choice(
