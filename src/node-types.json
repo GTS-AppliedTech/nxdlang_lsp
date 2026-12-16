@@ -655,6 +655,32 @@
     }
   },
   {
+    "type": "clone_statement",
+    "named": true,
+    "fields": {
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "comparison_expression",
     "named": true,
     "fields": {
@@ -2309,6 +2335,96 @@
     }
   },
   {
+    "type": "move_statement",
+    "named": true,
+    "fields": {
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "list_literal",
+            "named": true
+          },
+          {
+            "type": "map_literal",
+            "named": true
+          },
+          {
+            "type": "none",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "list_literal",
+            "named": true
+          },
+          {
+            "type": "map_literal",
+            "named": true
+          },
+          {
+            "type": "none",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "object_initializer",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "object_initializer",
     "named": true,
     "fields": {
@@ -3232,6 +3348,10 @@
           "named": true
         },
         {
+          "type": "clone_statement",
+          "named": true
+        },
+        {
           "type": "const_statement",
           "named": true
         },
@@ -3249,6 +3369,10 @@
         },
         {
           "type": "match_statement",
+          "named": true
+        },
+        {
+          "type": "move_statement",
           "named": true
         },
         {
@@ -3998,6 +4122,10 @@
     "named": false
   },
   {
+    "type": "CLONE",
+    "named": false
+  },
+  {
     "type": "CONST",
     "named": false
   },
@@ -4083,6 +4211,10 @@
   },
   {
     "type": "MODULE",
+    "named": false
+  },
+  {
+    "type": "MOVE",
     "named": false
   },
   {

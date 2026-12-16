@@ -231,6 +231,8 @@ module.exports = grammar({
       $.send_statement,
       $.recv_statement,
       $.await_statement,
+      $.clone_statement,
+      $.move_statement,
     ),
 
     let_statement: $ => seq(
@@ -250,6 +252,40 @@ module.exports = grammar({
     return_statement: $ => seq(
     "RETURN",
     $._expression,
+    ),
+
+    clone_statement: $ => seq(
+    "CLONE",
+    field("source", $.identifier),
+    "TO",
+    field("target", $.identifier)
+    ),
+
+    move_statement: $ => seq(
+    "MOVE",
+    field("source", choice(
+        $.identifier,
+        $.number,
+        $.string,
+        $.boolean,
+        $.none,
+        $.call_expression,
+        $.list_literal,
+        $.map_literal,
+        $.object_initializer
+    )),
+    "TO",
+    field("target", choice(
+        $.identifier,
+        $.number,
+        $.string,
+        $.boolean,
+        $.none,
+        $.call_expression,
+        $.list_literal,
+        $.map_literal,
+        $.object_initializer
+    ))
     ),
 
     if_statement: $ => seq(
