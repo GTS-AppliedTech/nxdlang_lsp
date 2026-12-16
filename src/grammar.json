@@ -300,6 +300,10 @@
         {
           "type": "SYMBOL",
           "name": "recv_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "await_statement"
         }
       ]
     },
@@ -781,6 +785,44 @@
         }
       ]
     },
+    "await_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "AWAIT"
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression"
+          }
+        }
+      ]
+    },
+    "await_expression": {
+      "type": "PREC_RIGHT",
+      "value": 3,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "AWAIT"
+          },
+          {
+            "type": "FIELD",
+            "name": "target",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          }
+        ]
+      }
+    },
     "recv_expression": {
       "type": "PREC_RIGHT",
       "value": 3,
@@ -893,6 +935,10 @@
         {
           "type": "SYMBOL",
           "name": "recv_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "await_expression"
         }
       ]
     },
