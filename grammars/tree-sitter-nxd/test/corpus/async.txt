@@ -286,10 +286,62 @@ FUNC TEST()
             (await_expression
               target: (identifier))))))))
 
+==================
+SYNC without arguments
+==================
 
+FUNC TEST()
+  LET RESULT SET SYNC()
 
+---
 
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (sync_expression))))))
 
+==================
+SYNC with one argument
+==================
+
+FUNC TEST()
+  LET RESULT SET SYNC(TASK_RESULT)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (sync_expression
+            (identifier)))))))
+
+==================
+SYNC with multiple arguments
+==================
+
+FUNC TEST()
+  LET RESULT SET SYNC(FIRST, SECOND)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (sync_expression
+            (identifier)
+            (identifier)))))))
 
 
 
