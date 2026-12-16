@@ -83,6 +83,7 @@ module.exports = grammar({
       $.return_statement,
       $.if_statement,
       $.loop_statement,
+      $.match_statement,
     ),
 
     let_statement: $ => seq(
@@ -120,6 +121,35 @@ module.exports = grammar({
 
     loop_statement: $ => seq(
     "LOOP",
+    optional(":"),
+    $._newline,
+    field("body", $.block)
+    ),
+
+    match_statement: $ => seq(
+    "MATCH",
+    field("value", $._expression),
+    optional(":"),
+    $._newline,
+    repeat($._newline),
+    repeat1($.case_clause),
+    optional($.otherwise_clause)
+    ),
+
+    case_clause: $ => seq(
+    "CASE",
+    field("pattern", choice(
+        $.number,
+        $.string,
+        $.identifier
+    )),
+    optional(":"),
+    $._newline,
+    field("body", $.block)
+    ),
+
+    otherwise_clause: $ => seq(
+    "OTHERWISE",
     optional(":"),
     $._newline,
     field("body", $.block)
