@@ -26,11 +26,26 @@ module.exports = grammar({
       $.union_declaration,
       $.trait_declaration,
       $.impl_declaration,
+      $.import_declaration,
     ),
 
     module_declaration: $ => seq(
       "MODULE",
       $.identifier,
+    ),
+
+    import_declaration: $ => seq(
+    "IMPORT",
+    field("path", $.import_path),
+    optional(seq(
+        "AS",
+        field("alias", $.identifier)
+    ))
+    ),
+
+    import_path: $ => seq(
+    $.identifier,
+    repeat(seq(".", $.identifier))
     ),
 
     function_declaration: $ => seq(
