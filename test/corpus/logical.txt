@@ -1,0 +1,73 @@
+==================
+Logical AND and OR
+==================
+
+FUNC TEST()
+  LET BOTH SET true AND false
+  LET EITHER SET true OR false
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (logical_expression
+            left: (boolean)
+            right: (boolean))))
+      (statement
+        (let_statement
+          (identifier)
+          (logical_expression
+            left: (boolean)
+            right: (boolean)))))))
+
+==================
+Comparison before logical AND
+==================
+
+FUNC TEST()
+  LET RESULT SET 10 GT 5 AND 20 LT 30
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (logical_expression
+            left: (comparison_expression
+              left: (number)
+              right: (number))
+            right: (comparison_expression
+              left: (number)
+              right: (number))))))))
+
+==================
+Left associative AND and OR
+==================
+
+FUNC TEST()
+  LET RESULT SET true OR false AND true
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (logical_expression
+            left: (logical_expression
+              left: (boolean)
+              right: (boolean))
+            right: (boolean)))))))
+

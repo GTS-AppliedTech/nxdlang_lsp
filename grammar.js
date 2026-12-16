@@ -111,6 +111,7 @@ module.exports = grammar({
       $.binary_expression,
       $.unary_expression,
       $.comparison_expression,
+      $.logical_expression,
     ),
 
     binary_expression: $ => choice(
@@ -147,6 +148,12 @@ module.exports = grammar({
         "GTE",
         "LTE"
     )),
+    field("right", $._expression)
+    )),
+
+    logical_expression: $ => prec.left(-1, seq(
+    field("left", $._expression),
+    field("operator", choice("AND", "OR")),
     field("right", $._expression)
     )),
 
