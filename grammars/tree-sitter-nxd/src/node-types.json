@@ -16,6 +16,10 @@
             "named": true
           },
           {
+            "type": "comparison_expression",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -76,6 +80,10 @@
             "named": true
           },
           {
+            "type": "comparison_expression",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -120,6 +128,118 @@
     "fields": {}
   },
   {
+    "type": "comparison_expression",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "comparison_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "none",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "EQ",
+            "named": false
+          },
+          {
+            "type": "GT",
+            "named": false
+          },
+          {
+            "type": "GTE",
+            "named": false
+          },
+          {
+            "type": "LT",
+            "named": false
+          },
+          {
+            "type": "LTE",
+            "named": false
+          },
+          {
+            "type": "NEQ",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "comparison_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "none",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "const_statement",
     "named": true,
     "fields": {},
@@ -133,6 +253,10 @@
         },
         {
           "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "comparison_expression",
           "named": true
         },
         {
@@ -195,6 +319,10 @@
         },
         {
           "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "comparison_expression",
           "named": true
         },
         {
@@ -283,6 +411,10 @@
         },
         {
           "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "comparison_expression",
           "named": true
         },
         {
@@ -437,11 +569,31 @@
     "named": false
   },
   {
+    "type": "EQ",
+    "named": false
+  },
+  {
     "type": "FUNC",
     "named": false
   },
   {
+    "type": "GT",
+    "named": false
+  },
+  {
+    "type": "GTE",
+    "named": false
+  },
+  {
     "type": "LET",
+    "named": false
+  },
+  {
+    "type": "LT",
+    "named": false
+  },
+  {
+    "type": "LTE",
     "named": false
   },
   {
@@ -454,6 +606,10 @@
   },
   {
     "type": "MUL",
+    "named": false
+  },
+  {
+    "type": "NEQ",
     "named": false
   },
   {

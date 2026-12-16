@@ -7,11 +7,11 @@
 #endif
 
 #define LANGUAGE_VERSION 15
-#define STATE_COUNT 67
+#define STATE_COUNT 69
 #define LARGE_STATE_COUNT 2
-#define SYMBOL_COUNT 50
+#define SYMBOL_COUNT 57
 #define ALIAS_COUNT 0
-#define TOKEN_COUNT 30
+#define TOKEN_COUNT 36
 #define EXTERNAL_TOKEN_COUNT 4
 #define FIELD_COUNT 4
 #define MAX_ALIAS_SEQUENCE_LENGTH 8
@@ -39,36 +39,43 @@ enum ts_symbol_identifiers {
   anon_sym_MOD = 17,
   anon_sym_ADD = 18,
   anon_sym_SUB = 19,
-  sym_number = 20,
-  sym_string = 21,
-  anon_sym_true = 22,
-  anon_sym_false = 23,
-  sym_none = 24,
-  sym_identifier = 25,
-  sym__newline = 26,
-  sym__indent = 27,
-  sym__dedent = 28,
-  sym__eof = 29,
-  sym_source_file = 30,
-  sym__declaration = 31,
-  sym_module_declaration = 32,
-  sym_function_declaration = 33,
-  sym_block = 34,
-  sym_parameter_list = 35,
-  sym_parameter = 36,
-  sym_type = 37,
-  sym_statement = 38,
-  sym_let_statement = 39,
-  sym_const_statement = 40,
-  sym_return_statement = 41,
-  sym__expression = 42,
-  sym_binary_expression = 43,
-  sym_unary_expression = 44,
-  sym_boolean = 45,
-  aux_sym_source_file_repeat1 = 46,
-  aux_sym_block_repeat1 = 47,
-  aux_sym_block_repeat2 = 48,
-  aux_sym_parameter_list_repeat1 = 49,
+  anon_sym_EQ = 20,
+  anon_sym_NEQ = 21,
+  anon_sym_GT = 22,
+  anon_sym_LT = 23,
+  anon_sym_GTE = 24,
+  anon_sym_LTE = 25,
+  sym_number = 26,
+  sym_string = 27,
+  anon_sym_true = 28,
+  anon_sym_false = 29,
+  sym_none = 30,
+  sym_identifier = 31,
+  sym__newline = 32,
+  sym__indent = 33,
+  sym__dedent = 34,
+  sym__eof = 35,
+  sym_source_file = 36,
+  sym__declaration = 37,
+  sym_module_declaration = 38,
+  sym_function_declaration = 39,
+  sym_block = 40,
+  sym_parameter_list = 41,
+  sym_parameter = 42,
+  sym_type = 43,
+  sym_statement = 44,
+  sym_let_statement = 45,
+  sym_const_statement = 46,
+  sym_return_statement = 47,
+  sym__expression = 48,
+  sym_binary_expression = 49,
+  sym_unary_expression = 50,
+  sym_comparison_expression = 51,
+  sym_boolean = 52,
+  aux_sym_source_file_repeat1 = 53,
+  aux_sym_block_repeat1 = 54,
+  aux_sym_block_repeat2 = 55,
+  aux_sym_parameter_list_repeat1 = 56,
 };
 
 static const char * const ts_symbol_names[] = {
@@ -92,6 +99,12 @@ static const char * const ts_symbol_names[] = {
   [anon_sym_MOD] = "MOD",
   [anon_sym_ADD] = "ADD",
   [anon_sym_SUB] = "SUB",
+  [anon_sym_EQ] = "EQ",
+  [anon_sym_NEQ] = "NEQ",
+  [anon_sym_GT] = "GT",
+  [anon_sym_LT] = "LT",
+  [anon_sym_GTE] = "GTE",
+  [anon_sym_LTE] = "LTE",
   [sym_number] = "number",
   [sym_string] = "string",
   [anon_sym_true] = "true",
@@ -117,6 +130,7 @@ static const char * const ts_symbol_names[] = {
   [sym__expression] = "_expression",
   [sym_binary_expression] = "binary_expression",
   [sym_unary_expression] = "unary_expression",
+  [sym_comparison_expression] = "comparison_expression",
   [sym_boolean] = "boolean",
   [aux_sym_source_file_repeat1] = "source_file_repeat1",
   [aux_sym_block_repeat1] = "block_repeat1",
@@ -145,6 +159,12 @@ static const TSSymbol ts_symbol_map[] = {
   [anon_sym_MOD] = anon_sym_MOD,
   [anon_sym_ADD] = anon_sym_ADD,
   [anon_sym_SUB] = anon_sym_SUB,
+  [anon_sym_EQ] = anon_sym_EQ,
+  [anon_sym_NEQ] = anon_sym_NEQ,
+  [anon_sym_GT] = anon_sym_GT,
+  [anon_sym_LT] = anon_sym_LT,
+  [anon_sym_GTE] = anon_sym_GTE,
+  [anon_sym_LTE] = anon_sym_LTE,
   [sym_number] = sym_number,
   [sym_string] = sym_string,
   [anon_sym_true] = anon_sym_true,
@@ -170,6 +190,7 @@ static const TSSymbol ts_symbol_map[] = {
   [sym__expression] = sym__expression,
   [sym_binary_expression] = sym_binary_expression,
   [sym_unary_expression] = sym_unary_expression,
+  [sym_comparison_expression] = sym_comparison_expression,
   [sym_boolean] = sym_boolean,
   [aux_sym_source_file_repeat1] = aux_sym_source_file_repeat1,
   [aux_sym_block_repeat1] = aux_sym_block_repeat1,
@@ -255,6 +276,30 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .named = false,
   },
   [anon_sym_SUB] = {
+    .visible = true,
+    .named = false,
+  },
+  [anon_sym_EQ] = {
+    .visible = true,
+    .named = false,
+  },
+  [anon_sym_NEQ] = {
+    .visible = true,
+    .named = false,
+  },
+  [anon_sym_GT] = {
+    .visible = true,
+    .named = false,
+  },
+  [anon_sym_LT] = {
+    .visible = true,
+    .named = false,
+  },
+  [anon_sym_GTE] = {
+    .visible = true,
+    .named = false,
+  },
+  [anon_sym_LTE] = {
     .visible = true,
     .named = false,
   },
@@ -358,6 +403,10 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = true,
     .named = true,
   },
+  [sym_comparison_expression] = {
+    .visible = true,
+    .named = true,
+  },
   [sym_boolean] = {
     .visible = true,
     .named = true,
@@ -444,9 +493,9 @@ static const TSStateId ts_primary_state_ids[STATE_COUNT] = {
   [22] = 22,
   [23] = 23,
   [24] = 24,
-  [25] = 24,
+  [25] = 25,
   [26] = 26,
-  [27] = 27,
+  [27] = 26,
   [28] = 28,
   [29] = 29,
   [30] = 30,
@@ -486,6 +535,8 @@ static const TSStateId ts_primary_state_ids[STATE_COUNT] = {
   [64] = 64,
   [65] = 65,
   [66] = 66,
+  [67] = 67,
+  [68] = 68,
 };
 
 static bool ts_lex(TSLexer *lexer, TSStateId state) {
@@ -493,350 +544,386 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
   eof = lexer->eof(lexer);
   switch (state) {
     case 0:
-      if (eof) ADVANCE(60);
+      if (eof) ADVANCE(64);
       ADVANCE_MAP(
         '"', 3,
-        '(', 63,
-        ')', 64,
-        ',', 66,
-        ':', 65,
+        '(', 67,
+        ')', 68,
+        ',', 70,
+        ':', 69,
         'A', 8,
-        'C', 20,
-        'D', 14,
-        'F', 30,
-        'L', 10,
-        'M', 21,
-        'R', 12,
-        'S', 13,
-        'b', 49,
-        'f', 34,
-        'i', 45,
-        'n', 47,
-        's', 55,
-        't', 50,
+        'C', 21,
+        'D', 15,
+        'E', 24,
+        'F', 34,
+        'G', 28,
+        'L', 12,
+        'M', 22,
+        'N', 11,
+        'R', 13,
+        'S', 14,
+        'b', 53,
+        'f', 38,
+        'i', 49,
+        'n', 51,
+        's', 59,
+        't', 54,
       );
       if (lookahead == '\t' ||
           lookahead == ' ') SKIP(0);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(81);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(91);
       END_STATE();
     case 1:
       ADVANCE_MAP(
         '"', 3,
-        ')', 64,
-        'b', 49,
-        'f', 34,
-        'i', 45,
-        'n', 47,
-        's', 55,
-        't', 50,
+        ')', 68,
+        'b', 53,
+        'f', 38,
+        'i', 49,
+        'n', 51,
+        's', 59,
+        't', 54,
       );
       if (lookahead == '\t' ||
           lookahead == ' ') SKIP(1);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(81);
-      if (('A' <= lookahead && lookahead <= 'Z')) ADVANCE(89);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(91);
+      if (('A' <= lookahead && lookahead <= 'Z')) ADVANCE(99);
       END_STATE();
     case 2:
       if (lookahead == '"') ADVANCE(3);
-      if (lookahead == 'S') ADVANCE(88);
-      if (lookahead == 'f') ADVANCE(33);
-      if (lookahead == 'n') ADVANCE(47);
-      if (lookahead == 't') ADVANCE(50);
+      if (lookahead == 'S') ADVANCE(98);
+      if (lookahead == 'f') ADVANCE(37);
+      if (lookahead == 'n') ADVANCE(51);
+      if (lookahead == 't') ADVANCE(54);
       if (lookahead == '\t' ||
           lookahead == ' ') SKIP(2);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(81);
-      if (('A' <= lookahead && lookahead <= 'Z')) ADVANCE(89);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(91);
+      if (('A' <= lookahead && lookahead <= 'Z')) ADVANCE(99);
       END_STATE();
     case 3:
-      if (lookahead == '"') ADVANCE(83);
-      if (lookahead == '\\') ADVANCE(58);
+      if (lookahead == '"') ADVANCE(93);
+      if (lookahead == '\\') ADVANCE(62);
       if (lookahead != 0 &&
           lookahead != 0x17f &&
           lookahead != 0x212a) ADVANCE(3);
       END_STATE();
     case 4:
-      if (lookahead == 'B') ADVANCE(79);
+      if (lookahead == 'B') ADVANCE(83);
       END_STATE();
     case 5:
-      if (lookahead == 'C') ADVANCE(62);
+      if (lookahead == 'C') ADVANCE(66);
       END_STATE();
     case 6:
-      if (lookahead == 'D') ADVANCE(78);
+      if (lookahead == 'D') ADVANCE(82);
       END_STATE();
     case 7:
-      if (lookahead == 'D') ADVANCE(77);
+      if (lookahead == 'D') ADVANCE(81);
       END_STATE();
     case 8:
       if (lookahead == 'D') ADVANCE(6);
       END_STATE();
     case 9:
-      if (lookahead == 'D') ADVANCE(31);
+      if (lookahead == 'D') ADVANCE(35);
       END_STATE();
     case 10:
-      if (lookahead == 'E') ADVANCE(25);
+      if (lookahead == 'E') ADVANCE(65);
       END_STATE();
     case 11:
-      if (lookahead == 'E') ADVANCE(61);
+      if (lookahead == 'E') ADVANCE(25);
       END_STATE();
     case 12:
-      if (lookahead == 'E') ADVANCE(28);
+      if (lookahead == 'E') ADVANCE(29);
+      if (lookahead == 'T') ADVANCE(88);
       END_STATE();
     case 13:
-      if (lookahead == 'E') ADVANCE(26);
-      if (lookahead == 'U') ADVANCE(4);
+      if (lookahead == 'E') ADVANCE(32);
       END_STATE();
     case 14:
-      if (lookahead == 'I') ADVANCE(32);
+      if (lookahead == 'E') ADVANCE(30);
+      if (lookahead == 'U') ADVANCE(4);
       END_STATE();
     case 15:
-      if (lookahead == 'L') ADVANCE(75);
+      if (lookahead == 'I') ADVANCE(36);
       END_STATE();
     case 16:
-      if (lookahead == 'L') ADVANCE(11);
+      if (lookahead == 'L') ADVANCE(79);
       END_STATE();
     case 17:
-      if (lookahead == 'N') ADVANCE(24);
+      if (lookahead == 'L') ADVANCE(10);
       END_STATE();
     case 18:
-      if (lookahead == 'N') ADVANCE(5);
+      if (lookahead == 'N') ADVANCE(27);
       END_STATE();
     case 19:
-      if (lookahead == 'N') ADVANCE(74);
+      if (lookahead == 'N') ADVANCE(5);
       END_STATE();
     case 20:
-      if (lookahead == 'O') ADVANCE(17);
+      if (lookahead == 'N') ADVANCE(78);
       END_STATE();
     case 21:
-      if (lookahead == 'O') ADVANCE(7);
-      if (lookahead == 'U') ADVANCE(15);
+      if (lookahead == 'O') ADVANCE(18);
       END_STATE();
     case 22:
-      if (lookahead == 'O') ADVANCE(9);
-      END_STATE();
-    case 23:
-      if (lookahead == 'R') ADVANCE(19);
-      END_STATE();
-    case 24:
-      if (lookahead == 'S') ADVANCE(27);
-      END_STATE();
-    case 25:
-      if (lookahead == 'T') ADVANCE(71);
-      END_STATE();
-    case 26:
-      if (lookahead == 'T') ADVANCE(72);
-      END_STATE();
-    case 27:
-      if (lookahead == 'T') ADVANCE(73);
-      END_STATE();
-    case 28:
-      if (lookahead == 'T') ADVANCE(29);
-      END_STATE();
-    case 29:
-      if (lookahead == 'U') ADVANCE(23);
-      END_STATE();
-    case 30:
-      if (lookahead == 'U') ADVANCE(18);
-      END_STATE();
-    case 31:
+      if (lookahead == 'O') ADVANCE(7);
       if (lookahead == 'U') ADVANCE(16);
       END_STATE();
+    case 23:
+      if (lookahead == 'O') ADVANCE(9);
+      END_STATE();
+    case 24:
+      if (lookahead == 'Q') ADVANCE(85);
+      END_STATE();
+    case 25:
+      if (lookahead == 'Q') ADVANCE(86);
+      END_STATE();
+    case 26:
+      if (lookahead == 'R') ADVANCE(20);
+      END_STATE();
+    case 27:
+      if (lookahead == 'S') ADVANCE(31);
+      END_STATE();
+    case 28:
+      if (lookahead == 'T') ADVANCE(87);
+      END_STATE();
+    case 29:
+      if (lookahead == 'T') ADVANCE(75);
+      END_STATE();
+    case 30:
+      if (lookahead == 'T') ADVANCE(76);
+      END_STATE();
+    case 31:
+      if (lookahead == 'T') ADVANCE(77);
+      END_STATE();
     case 32:
-      if (lookahead == 'V') ADVANCE(76);
+      if (lookahead == 'T') ADVANCE(33);
       END_STATE();
     case 33:
-      if (lookahead == 'a') ADVANCE(41);
+      if (lookahead == 'U') ADVANCE(26);
       END_STATE();
     case 34:
-      if (lookahead == 'a') ADVANCE(41);
-      if (lookahead == 'l') ADVANCE(46);
+      if (lookahead == 'U') ADVANCE(19);
       END_STATE();
     case 35:
-      if (lookahead == 'a') ADVANCE(54);
+      if (lookahead == 'U') ADVANCE(17);
       END_STATE();
     case 36:
-      if (lookahead == 'e') ADVANCE(86);
+      if (lookahead == 'V') ADVANCE(80);
       END_STATE();
     case 37:
-      if (lookahead == 'e') ADVANCE(84);
+      if (lookahead == 'a') ADVANCE(45);
       END_STATE();
     case 38:
-      if (lookahead == 'e') ADVANCE(85);
+      if (lookahead == 'a') ADVANCE(45);
+      if (lookahead == 'l') ADVANCE(50);
       END_STATE();
     case 39:
-      if (lookahead == 'g') ADVANCE(69);
+      if (lookahead == 'a') ADVANCE(58);
       END_STATE();
     case 40:
-      if (lookahead == 'i') ADVANCE(44);
+      if (lookahead == 'e') ADVANCE(96);
       END_STATE();
     case 41:
-      if (lookahead == 'l') ADVANCE(52);
+      if (lookahead == 'e') ADVANCE(94);
       END_STATE();
     case 42:
-      if (lookahead == 'l') ADVANCE(70);
+      if (lookahead == 'e') ADVANCE(95);
       END_STATE();
     case 43:
-      if (lookahead == 'n') ADVANCE(36);
+      if (lookahead == 'g') ADVANCE(73);
       END_STATE();
     case 44:
-      if (lookahead == 'n') ADVANCE(39);
+      if (lookahead == 'i') ADVANCE(48);
       END_STATE();
     case 45:
-      if (lookahead == 'n') ADVANCE(53);
+      if (lookahead == 'l') ADVANCE(56);
       END_STATE();
     case 46:
-      if (lookahead == 'o') ADVANCE(35);
+      if (lookahead == 'l') ADVANCE(74);
       END_STATE();
     case 47:
-      if (lookahead == 'o') ADVANCE(43);
+      if (lookahead == 'n') ADVANCE(40);
       END_STATE();
     case 48:
-      if (lookahead == 'o') ADVANCE(42);
+      if (lookahead == 'n') ADVANCE(43);
       END_STATE();
     case 49:
-      if (lookahead == 'o') ADVANCE(48);
+      if (lookahead == 'n') ADVANCE(57);
       END_STATE();
     case 50:
-      if (lookahead == 'r') ADVANCE(56);
+      if (lookahead == 'o') ADVANCE(39);
       END_STATE();
     case 51:
-      if (lookahead == 'r') ADVANCE(40);
+      if (lookahead == 'o') ADVANCE(47);
       END_STATE();
     case 52:
-      if (lookahead == 's') ADVANCE(38);
+      if (lookahead == 'o') ADVANCE(46);
       END_STATE();
     case 53:
-      if (lookahead == 't') ADVANCE(67);
+      if (lookahead == 'o') ADVANCE(52);
       END_STATE();
     case 54:
-      if (lookahead == 't') ADVANCE(68);
+      if (lookahead == 'r') ADVANCE(60);
       END_STATE();
     case 55:
-      if (lookahead == 't') ADVANCE(51);
+      if (lookahead == 'r') ADVANCE(44);
       END_STATE();
     case 56:
-      if (lookahead == 'u') ADVANCE(37);
+      if (lookahead == 's') ADVANCE(42);
       END_STATE();
     case 57:
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(82);
+      if (lookahead == 't') ADVANCE(71);
       END_STATE();
     case 58:
+      if (lookahead == 't') ADVANCE(72);
+      END_STATE();
+    case 59:
+      if (lookahead == 't') ADVANCE(55);
+      END_STATE();
+    case 60:
+      if (lookahead == 'u') ADVANCE(41);
+      END_STATE();
+    case 61:
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(92);
+      END_STATE();
+    case 62:
       if (lookahead != 0 &&
           lookahead != '\n' &&
           lookahead != 0x17f &&
           lookahead != 0x212a) ADVANCE(3);
       END_STATE();
-    case 59:
-      if (eof) ADVANCE(60);
-      if (lookahead == 'F') ADVANCE(30);
-      if (lookahead == 'M') ADVANCE(22);
-      if (lookahead == '\t' ||
-          lookahead == ' ') SKIP(59);
-      END_STATE();
-    case 60:
-      ACCEPT_TOKEN(ts_builtin_sym_end);
-      END_STATE();
-    case 61:
-      ACCEPT_TOKEN(anon_sym_MODULE);
-      END_STATE();
-    case 62:
-      ACCEPT_TOKEN(anon_sym_FUNC);
-      END_STATE();
     case 63:
-      ACCEPT_TOKEN(anon_sym_LPAREN);
+      if (eof) ADVANCE(64);
+      if (lookahead == 'F') ADVANCE(34);
+      if (lookahead == 'M') ADVANCE(23);
+      if (lookahead == '\t' ||
+          lookahead == ' ') SKIP(63);
       END_STATE();
     case 64:
-      ACCEPT_TOKEN(anon_sym_RPAREN);
+      ACCEPT_TOKEN(ts_builtin_sym_end);
       END_STATE();
     case 65:
-      ACCEPT_TOKEN(anon_sym_COLON);
+      ACCEPT_TOKEN(anon_sym_MODULE);
       END_STATE();
     case 66:
-      ACCEPT_TOKEN(anon_sym_COMMA);
+      ACCEPT_TOKEN(anon_sym_FUNC);
       END_STATE();
     case 67:
-      ACCEPT_TOKEN(anon_sym_int);
+      ACCEPT_TOKEN(anon_sym_LPAREN);
       END_STATE();
     case 68:
-      ACCEPT_TOKEN(anon_sym_float);
+      ACCEPT_TOKEN(anon_sym_RPAREN);
       END_STATE();
     case 69:
-      ACCEPT_TOKEN(anon_sym_string);
+      ACCEPT_TOKEN(anon_sym_COLON);
       END_STATE();
     case 70:
-      ACCEPT_TOKEN(anon_sym_bool);
+      ACCEPT_TOKEN(anon_sym_COMMA);
       END_STATE();
     case 71:
-      ACCEPT_TOKEN(anon_sym_LET);
+      ACCEPT_TOKEN(anon_sym_int);
       END_STATE();
     case 72:
-      ACCEPT_TOKEN(anon_sym_SET);
+      ACCEPT_TOKEN(anon_sym_float);
       END_STATE();
     case 73:
-      ACCEPT_TOKEN(anon_sym_CONST);
+      ACCEPT_TOKEN(anon_sym_string);
       END_STATE();
     case 74:
-      ACCEPT_TOKEN(anon_sym_RETURN);
+      ACCEPT_TOKEN(anon_sym_bool);
       END_STATE();
     case 75:
-      ACCEPT_TOKEN(anon_sym_MUL);
+      ACCEPT_TOKEN(anon_sym_LET);
       END_STATE();
     case 76:
-      ACCEPT_TOKEN(anon_sym_DIV);
+      ACCEPT_TOKEN(anon_sym_SET);
       END_STATE();
     case 77:
-      ACCEPT_TOKEN(anon_sym_MOD);
+      ACCEPT_TOKEN(anon_sym_CONST);
       END_STATE();
     case 78:
-      ACCEPT_TOKEN(anon_sym_ADD);
+      ACCEPT_TOKEN(anon_sym_RETURN);
       END_STATE();
     case 79:
-      ACCEPT_TOKEN(anon_sym_SUB);
+      ACCEPT_TOKEN(anon_sym_MUL);
       END_STATE();
     case 80:
+      ACCEPT_TOKEN(anon_sym_DIV);
+      END_STATE();
+    case 81:
+      ACCEPT_TOKEN(anon_sym_MOD);
+      END_STATE();
+    case 82:
+      ACCEPT_TOKEN(anon_sym_ADD);
+      END_STATE();
+    case 83:
+      ACCEPT_TOKEN(anon_sym_SUB);
+      END_STATE();
+    case 84:
       ACCEPT_TOKEN(anon_sym_SUB);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
-          lookahead == '_') ADVANCE(89);
-      END_STATE();
-    case 81:
-      ACCEPT_TOKEN(sym_number);
-      if (lookahead == '.') ADVANCE(57);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(81);
-      END_STATE();
-    case 82:
-      ACCEPT_TOKEN(sym_number);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(82);
-      END_STATE();
-    case 83:
-      ACCEPT_TOKEN(sym_string);
-      END_STATE();
-    case 84:
-      ACCEPT_TOKEN(anon_sym_true);
+          lookahead == '_') ADVANCE(99);
       END_STATE();
     case 85:
-      ACCEPT_TOKEN(anon_sym_false);
+      ACCEPT_TOKEN(anon_sym_EQ);
       END_STATE();
     case 86:
-      ACCEPT_TOKEN(sym_none);
+      ACCEPT_TOKEN(anon_sym_NEQ);
       END_STATE();
     case 87:
-      ACCEPT_TOKEN(sym_identifier);
-      if (lookahead == 'B') ADVANCE(80);
-      if (('0' <= lookahead && lookahead <= '9') ||
-          ('A' <= lookahead && lookahead <= 'Z') ||
-          lookahead == '_') ADVANCE(89);
+      ACCEPT_TOKEN(anon_sym_GT);
+      if (lookahead == 'E') ADVANCE(89);
       END_STATE();
     case 88:
-      ACCEPT_TOKEN(sym_identifier);
-      if (lookahead == 'U') ADVANCE(87);
-      if (('0' <= lookahead && lookahead <= '9') ||
-          ('A' <= lookahead && lookahead <= 'Z') ||
-          lookahead == '_') ADVANCE(89);
+      ACCEPT_TOKEN(anon_sym_LT);
+      if (lookahead == 'E') ADVANCE(90);
       END_STATE();
     case 89:
+      ACCEPT_TOKEN(anon_sym_GTE);
+      END_STATE();
+    case 90:
+      ACCEPT_TOKEN(anon_sym_LTE);
+      END_STATE();
+    case 91:
+      ACCEPT_TOKEN(sym_number);
+      if (lookahead == '.') ADVANCE(61);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(91);
+      END_STATE();
+    case 92:
+      ACCEPT_TOKEN(sym_number);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(92);
+      END_STATE();
+    case 93:
+      ACCEPT_TOKEN(sym_string);
+      END_STATE();
+    case 94:
+      ACCEPT_TOKEN(anon_sym_true);
+      END_STATE();
+    case 95:
+      ACCEPT_TOKEN(anon_sym_false);
+      END_STATE();
+    case 96:
+      ACCEPT_TOKEN(sym_none);
+      END_STATE();
+    case 97:
+      ACCEPT_TOKEN(sym_identifier);
+      if (lookahead == 'B') ADVANCE(84);
+      if (('0' <= lookahead && lookahead <= '9') ||
+          ('A' <= lookahead && lookahead <= 'Z') ||
+          lookahead == '_') ADVANCE(99);
+      END_STATE();
+    case 98:
+      ACCEPT_TOKEN(sym_identifier);
+      if (lookahead == 'U') ADVANCE(97);
+      if (('0' <= lookahead && lookahead <= '9') ||
+          ('A' <= lookahead && lookahead <= 'Z') ||
+          lookahead == '_') ADVANCE(99);
+      END_STATE();
+    case 99:
       ACCEPT_TOKEN(sym_identifier);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
-          lookahead == '_') ADVANCE(89);
+          lookahead == '_') ADVANCE(99);
       END_STATE();
     default:
       return false;
@@ -845,72 +932,74 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
 
 static const TSLexerMode ts_lex_modes[STATE_COUNT] = {
   [0] = {.lex_state = 0, .external_lex_state = 1},
-  [1] = {.lex_state = 59, .external_lex_state = 2},
-  [2] = {.lex_state = 2},
-  [3] = {.lex_state = 2},
-  [4] = {.lex_state = 2},
-  [5] = {.lex_state = 2},
-  [6] = {.lex_state = 2},
+  [1] = {.lex_state = 63, .external_lex_state = 2},
+  [2] = {.lex_state = 0, .external_lex_state = 3},
+  [3] = {.lex_state = 0, .external_lex_state = 3},
+  [4] = {.lex_state = 0, .external_lex_state = 3},
+  [5] = {.lex_state = 0, .external_lex_state = 3},
+  [6] = {.lex_state = 0, .external_lex_state = 3},
   [7] = {.lex_state = 0, .external_lex_state = 3},
   [8] = {.lex_state = 0, .external_lex_state = 3},
   [9] = {.lex_state = 0, .external_lex_state = 3},
-  [10] = {.lex_state = 0, .external_lex_state = 2},
-  [11] = {.lex_state = 0, .external_lex_state = 2},
-  [12] = {.lex_state = 0, .external_lex_state = 2},
-  [13] = {.lex_state = 59, .external_lex_state = 2},
-  [14] = {.lex_state = 59, .external_lex_state = 2},
-  [15] = {.lex_state = 0, .external_lex_state = 3},
+  [10] = {.lex_state = 2},
+  [11] = {.lex_state = 2},
+  [12] = {.lex_state = 2},
+  [13] = {.lex_state = 2},
+  [14] = {.lex_state = 2},
+  [15] = {.lex_state = 2},
   [16] = {.lex_state = 0, .external_lex_state = 3},
-  [17] = {.lex_state = 1},
+  [17] = {.lex_state = 0, .external_lex_state = 3},
   [18] = {.lex_state = 0, .external_lex_state = 3},
-  [19] = {.lex_state = 0, .external_lex_state = 3},
-  [20] = {.lex_state = 0, .external_lex_state = 3},
-  [21] = {.lex_state = 0, .external_lex_state = 3},
-  [22] = {.lex_state = 0, .external_lex_state = 3},
-  [23] = {.lex_state = 1},
-  [24] = {.lex_state = 0, .external_lex_state = 3},
-  [25] = {.lex_state = 0, .external_lex_state = 2},
+  [19] = {.lex_state = 0, .external_lex_state = 2},
+  [20] = {.lex_state = 0, .external_lex_state = 2},
+  [21] = {.lex_state = 0, .external_lex_state = 2},
+  [22] = {.lex_state = 63, .external_lex_state = 2},
+  [23] = {.lex_state = 63, .external_lex_state = 2},
+  [24] = {.lex_state = 1},
+  [25] = {.lex_state = 1},
   [26] = {.lex_state = 0, .external_lex_state = 3},
-  [27] = {.lex_state = 59, .external_lex_state = 2},
-  [28] = {.lex_state = 59, .external_lex_state = 2},
-  [29] = {.lex_state = 59, .external_lex_state = 2},
-  [30] = {.lex_state = 1},
-  [31] = {.lex_state = 59, .external_lex_state = 2},
-  [32] = {.lex_state = 0, .external_lex_state = 3},
-  [33] = {.lex_state = 0, .external_lex_state = 3},
-  [34] = {.lex_state = 59, .external_lex_state = 2},
-  [35] = {.lex_state = 59, .external_lex_state = 2},
-  [36] = {.lex_state = 0, .external_lex_state = 3},
-  [37] = {.lex_state = 0, .external_lex_state = 3},
-  [38] = {.lex_state = 59, .external_lex_state = 2},
-  [39] = {.lex_state = 59, .external_lex_state = 2},
-  [40] = {.lex_state = 59, .external_lex_state = 2},
-  [41] = {.lex_state = 0},
-  [42] = {.lex_state = 0, .external_lex_state = 4},
-  [43] = {.lex_state = 0},
+  [27] = {.lex_state = 0, .external_lex_state = 2},
+  [28] = {.lex_state = 0, .external_lex_state = 3},
+  [29] = {.lex_state = 63, .external_lex_state = 2},
+  [30] = {.lex_state = 63, .external_lex_state = 2},
+  [31] = {.lex_state = 63, .external_lex_state = 2},
+  [32] = {.lex_state = 1},
+  [33] = {.lex_state = 63, .external_lex_state = 2},
+  [34] = {.lex_state = 0, .external_lex_state = 3},
+  [35] = {.lex_state = 0, .external_lex_state = 3},
+  [36] = {.lex_state = 63, .external_lex_state = 2},
+  [37] = {.lex_state = 63, .external_lex_state = 2},
+  [38] = {.lex_state = 0, .external_lex_state = 3},
+  [39] = {.lex_state = 0, .external_lex_state = 3},
+  [40] = {.lex_state = 63, .external_lex_state = 2},
+  [41] = {.lex_state = 63, .external_lex_state = 2},
+  [42] = {.lex_state = 63, .external_lex_state = 2},
+  [43] = {.lex_state = 0, .external_lex_state = 4},
   [44] = {.lex_state = 0, .external_lex_state = 4},
   [45] = {.lex_state = 0, .external_lex_state = 5},
   [46] = {.lex_state = 0},
-  [47] = {.lex_state = 0, .external_lex_state = 5},
-  [48] = {.lex_state = 0, .external_lex_state = 4},
-  [49] = {.lex_state = 0},
+  [47] = {.lex_state = 0},
+  [48] = {.lex_state = 0, .external_lex_state = 5},
+  [49] = {.lex_state = 0, .external_lex_state = 4},
   [50] = {.lex_state = 0},
-  [51] = {.lex_state = 0, .external_lex_state = 5},
-  [52] = {.lex_state = 0, .external_lex_state = 3},
-  [53] = {.lex_state = 0},
-  [54] = {.lex_state = 0, .external_lex_state = 3},
-  [55] = {.lex_state = 1},
+  [51] = {.lex_state = 0},
+  [52] = {.lex_state = 1},
+  [53] = {.lex_state = 0, .external_lex_state = 3},
+  [54] = {.lex_state = 0, .external_lex_state = 5},
+  [55] = {.lex_state = 0, .external_lex_state = 3},
   [56] = {.lex_state = 0},
   [57] = {.lex_state = 0, .external_lex_state = 5},
   [58] = {.lex_state = 0},
   [59] = {.lex_state = 0},
   [60] = {.lex_state = 0},
-  [61] = {.lex_state = 1},
+  [61] = {.lex_state = 0},
   [62] = {.lex_state = 1},
   [63] = {.lex_state = 0},
-  [64] = {.lex_state = 1},
-  [65] = {.lex_state = 0},
+  [64] = {.lex_state = 0},
+  [65] = {.lex_state = 1},
   [66] = {.lex_state = 1},
+  [67] = {.lex_state = 1},
+  [68] = {.lex_state = 0},
 };
 
 static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
@@ -934,6 +1023,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_MOD] = ACTIONS(1),
     [anon_sym_ADD] = ACTIONS(1),
     [anon_sym_SUB] = ACTIONS(1),
+    [anon_sym_EQ] = ACTIONS(1),
+    [anon_sym_NEQ] = ACTIONS(1),
+    [anon_sym_GT] = ACTIONS(1),
+    [anon_sym_LT] = ACTIONS(1),
+    [anon_sym_GTE] = ACTIONS(1),
+    [anon_sym_LTE] = ACTIONS(1),
     [sym_number] = ACTIONS(1),
     [sym_string] = ACTIONS(1),
     [anon_sym_true] = ACTIONS(1),
@@ -945,11 +1040,11 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym__eof] = ACTIONS(1),
   },
   [STATE(1)] = {
-    [sym_source_file] = STATE(60),
-    [sym__declaration] = STATE(13),
-    [sym_module_declaration] = STATE(13),
-    [sym_function_declaration] = STATE(13),
-    [aux_sym_source_file_repeat1] = STATE(13),
+    [sym_source_file] = STATE(61),
+    [sym__declaration] = STATE(23),
+    [sym_module_declaration] = STATE(23),
+    [sym_function_declaration] = STATE(23),
+    [aux_sym_source_file_repeat1] = STATE(23),
     [ts_builtin_sym_end] = ACTIONS(3),
     [anon_sym_MODULE] = ACTIONS(5),
     [anon_sym_FUNC] = ACTIONS(7),
@@ -958,636 +1053,731 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
 };
 
 static const uint16_t ts_small_parse_table[] = {
-  [0] = 5,
-    ACTIONS(11), 1,
-      anon_sym_SUB,
-    ACTIONS(17), 1,
-      sym_identifier,
-    ACTIONS(15), 2,
-      anon_sym_true,
-      anon_sym_false,
-    ACTIONS(13), 3,
-      sym_number,
-      sym_string,
-      sym_none,
-    STATE(16), 4,
-      sym__expression,
-      sym_binary_expression,
-      sym_unary_expression,
-      sym_boolean,
-  [22] = 5,
-    ACTIONS(11), 1,
-      anon_sym_SUB,
-    ACTIONS(21), 1,
-      sym_identifier,
-    ACTIONS(15), 2,
-      anon_sym_true,
-      anon_sym_false,
-    ACTIONS(19), 3,
-      sym_number,
-      sym_string,
-      sym_none,
-    STATE(18), 4,
-      sym__expression,
-      sym_binary_expression,
-      sym_unary_expression,
-      sym_boolean,
-  [44] = 5,
-    ACTIONS(11), 1,
-      anon_sym_SUB,
-    ACTIONS(25), 1,
-      sym_identifier,
-    ACTIONS(15), 2,
-      anon_sym_true,
-      anon_sym_false,
-    ACTIONS(23), 3,
-      sym_number,
-      sym_string,
-      sym_none,
-    STATE(22), 4,
-      sym__expression,
-      sym_binary_expression,
-      sym_unary_expression,
-      sym_boolean,
-  [66] = 5,
-    ACTIONS(11), 1,
-      anon_sym_SUB,
-    ACTIONS(29), 1,
-      sym_identifier,
-    ACTIONS(15), 2,
-      anon_sym_true,
-      anon_sym_false,
-    ACTIONS(27), 3,
-      sym_number,
-      sym_string,
-      sym_none,
-    STATE(21), 4,
-      sym__expression,
-      sym_binary_expression,
-      sym_unary_expression,
-      sym_boolean,
-  [88] = 5,
-    ACTIONS(11), 1,
-      anon_sym_SUB,
-    ACTIONS(33), 1,
-      sym_identifier,
-    ACTIONS(15), 2,
-      anon_sym_true,
-      anon_sym_false,
-    ACTIONS(31), 3,
-      sym_number,
-      sym_string,
-      sym_none,
-    STATE(20), 4,
-      sym__expression,
-      sym_binary_expression,
-      sym_unary_expression,
-      sym_boolean,
-  [110] = 8,
-    ACTIONS(35), 1,
-      anon_sym_LET,
-    ACTIONS(37), 1,
-      anon_sym_CONST,
-    ACTIONS(39), 1,
-      anon_sym_RETURN,
-    ACTIONS(41), 1,
+  [0] = 2,
+    ACTIONS(13), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(11), 11,
       sym__newline,
-    ACTIONS(43), 1,
       sym__dedent,
-    STATE(24), 1,
-      aux_sym_block_repeat1,
-    STATE(54), 1,
-      sym_statement,
-    STATE(52), 3,
-      sym_let_statement,
-      sym_const_statement,
-      sym_return_statement,
-  [137] = 8,
-    ACTIONS(35), 1,
-      anon_sym_LET,
-    ACTIONS(37), 1,
-      anon_sym_CONST,
-    ACTIONS(39), 1,
-      anon_sym_RETURN,
-    ACTIONS(41), 1,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+      anon_sym_ADD,
+      anon_sym_SUB,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [18] = 5,
+    ACTIONS(17), 2,
+      anon_sym_ADD,
+      anon_sym_SUB,
+    ACTIONS(21), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(23), 2,
       sym__newline,
-    ACTIONS(45), 1,
       sym__dedent,
-    STATE(24), 1,
-      aux_sym_block_repeat1,
-    STATE(54), 1,
-      sym_statement,
-    STATE(52), 3,
-      sym_let_statement,
-      sym_const_statement,
-      sym_return_statement,
-  [164] = 8,
-    ACTIONS(35), 1,
-      anon_sym_LET,
-    ACTIONS(37), 1,
-      anon_sym_CONST,
-    ACTIONS(39), 1,
-      anon_sym_RETURN,
-    ACTIONS(41), 1,
+    ACTIONS(15), 3,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+    ACTIONS(19), 4,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [42] = 4,
+    ACTIONS(17), 2,
+      anon_sym_ADD,
+      anon_sym_SUB,
+    ACTIONS(27), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(15), 3,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+    ACTIONS(25), 6,
       sym__newline,
+      sym__dedent,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [64] = 2,
+    ACTIONS(31), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(29), 11,
+      sym__newline,
+      sym__dedent,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+      anon_sym_ADD,
+      anon_sym_SUB,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [82] = 3,
+    ACTIONS(35), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(15), 3,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+    ACTIONS(33), 8,
+      sym__newline,
+      sym__dedent,
+      anon_sym_ADD,
+      anon_sym_SUB,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [102] = 5,
+    ACTIONS(17), 2,
+      anon_sym_ADD,
+      anon_sym_SUB,
+    ACTIONS(21), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(37), 2,
+      sym__newline,
+      sym__dedent,
+    ACTIONS(15), 3,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+    ACTIONS(19), 4,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [126] = 5,
+    ACTIONS(17), 2,
+      anon_sym_ADD,
+      anon_sym_SUB,
+    ACTIONS(21), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(39), 2,
+      sym__newline,
+      sym__dedent,
+    ACTIONS(15), 3,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+    ACTIONS(19), 4,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [150] = 2,
+    ACTIONS(35), 2,
+      anon_sym_GT,
+      anon_sym_LT,
+    ACTIONS(33), 11,
+      sym__newline,
+      sym__dedent,
+      anon_sym_MUL,
+      anon_sym_DIV,
+      anon_sym_MOD,
+      anon_sym_ADD,
+      anon_sym_SUB,
+      anon_sym_EQ,
+      anon_sym_NEQ,
+      anon_sym_GTE,
+      anon_sym_LTE,
+  [168] = 5,
+    ACTIONS(41), 1,
+      anon_sym_SUB,
     ACTIONS(47), 1,
+      sym_identifier,
+    ACTIONS(45), 2,
+      anon_sym_true,
+      anon_sym_false,
+    ACTIONS(43), 3,
+      sym_number,
+      sym_string,
+      sym_none,
+    STATE(3), 5,
+      sym__expression,
+      sym_binary_expression,
+      sym_unary_expression,
+      sym_comparison_expression,
+      sym_boolean,
+  [191] = 5,
+    ACTIONS(41), 1,
+      anon_sym_SUB,
+    ACTIONS(51), 1,
+      sym_identifier,
+    ACTIONS(45), 2,
+      anon_sym_true,
+      anon_sym_false,
+    ACTIONS(49), 3,
+      sym_number,
+      sym_string,
+      sym_none,
+    STATE(8), 5,
+      sym__expression,
+      sym_binary_expression,
+      sym_unary_expression,
+      sym_comparison_expression,
+      sym_boolean,
+  [214] = 5,
+    ACTIONS(41), 1,
+      anon_sym_SUB,
+    ACTIONS(55), 1,
+      sym_identifier,
+    ACTIONS(45), 2,
+      anon_sym_true,
+      anon_sym_false,
+    ACTIONS(53), 3,
+      sym_number,
+      sym_string,
+      sym_none,
+    STATE(4), 5,
+      sym__expression,
+      sym_binary_expression,
+      sym_unary_expression,
+      sym_comparison_expression,
+      sym_boolean,
+  [237] = 5,
+    ACTIONS(41), 1,
+      anon_sym_SUB,
+    ACTIONS(59), 1,
+      sym_identifier,
+    ACTIONS(45), 2,
+      anon_sym_true,
+      anon_sym_false,
+    ACTIONS(57), 3,
+      sym_number,
+      sym_string,
+      sym_none,
+    STATE(7), 5,
+      sym__expression,
+      sym_binary_expression,
+      sym_unary_expression,
+      sym_comparison_expression,
+      sym_boolean,
+  [260] = 5,
+    ACTIONS(41), 1,
+      anon_sym_SUB,
+    ACTIONS(63), 1,
+      sym_identifier,
+    ACTIONS(45), 2,
+      anon_sym_true,
+      anon_sym_false,
+    ACTIONS(61), 3,
+      sym_number,
+      sym_string,
+      sym_none,
+    STATE(6), 5,
+      sym__expression,
+      sym_binary_expression,
+      sym_unary_expression,
+      sym_comparison_expression,
+      sym_boolean,
+  [283] = 5,
+    ACTIONS(41), 1,
+      anon_sym_SUB,
+    ACTIONS(67), 1,
+      sym_identifier,
+    ACTIONS(45), 2,
+      anon_sym_true,
+      anon_sym_false,
+    ACTIONS(65), 3,
+      sym_number,
+      sym_string,
+      sym_none,
+    STATE(9), 5,
+      sym__expression,
+      sym_binary_expression,
+      sym_unary_expression,
+      sym_comparison_expression,
+      sym_boolean,
+  [306] = 8,
+    ACTIONS(69), 1,
+      anon_sym_LET,
+    ACTIONS(71), 1,
+      anon_sym_CONST,
+    ACTIONS(73), 1,
+      anon_sym_RETURN,
+    ACTIONS(75), 1,
+      sym__newline,
+    ACTIONS(77), 1,
       sym__dedent,
-    STATE(24), 1,
-      aux_sym_block_repeat1,
-    STATE(54), 1,
-      sym_statement,
-    STATE(52), 3,
-      sym_let_statement,
-      sym_const_statement,
-      sym_return_statement,
-  [191] = 7,
-    ACTIONS(35), 1,
-      anon_sym_LET,
-    ACTIONS(37), 1,
-      anon_sym_CONST,
-    ACTIONS(39), 1,
-      anon_sym_RETURN,
-    ACTIONS(49), 1,
-      sym__newline,
-    STATE(11), 1,
-      aux_sym_block_repeat1,
     STATE(26), 1,
-      sym_statement,
-    STATE(52), 3,
-      sym_let_statement,
-      sym_const_statement,
-      sym_return_statement,
-  [215] = 7,
-    ACTIONS(35), 1,
-      anon_sym_LET,
-    ACTIONS(37), 1,
-      anon_sym_CONST,
-    ACTIONS(39), 1,
-      anon_sym_RETURN,
-    ACTIONS(51), 1,
-      sym__newline,
-    STATE(25), 1,
       aux_sym_block_repeat1,
-    STATE(33), 1,
+    STATE(53), 1,
       sym_statement,
-    STATE(52), 3,
+    STATE(55), 3,
       sym_let_statement,
       sym_const_statement,
       sym_return_statement,
-  [239] = 7,
-    ACTIONS(35), 1,
+  [333] = 8,
+    ACTIONS(69), 1,
       anon_sym_LET,
-    ACTIONS(37), 1,
+    ACTIONS(71), 1,
       anon_sym_CONST,
-    ACTIONS(39), 1,
+    ACTIONS(73), 1,
       anon_sym_RETURN,
-    ACTIONS(51), 1,
+    ACTIONS(75), 1,
       sym__newline,
-    STATE(25), 1,
+    ACTIONS(79), 1,
+      sym__dedent,
+    STATE(26), 1,
       aux_sym_block_repeat1,
-    STATE(54), 1,
+    STATE(53), 1,
       sym_statement,
-    STATE(52), 3,
+    STATE(55), 3,
       sym_let_statement,
       sym_const_statement,
       sym_return_statement,
-  [263] = 5,
+  [360] = 8,
+    ACTIONS(69), 1,
+      anon_sym_LET,
+    ACTIONS(71), 1,
+      anon_sym_CONST,
+    ACTIONS(73), 1,
+      anon_sym_RETURN,
+    ACTIONS(75), 1,
+      sym__newline,
+    ACTIONS(81), 1,
+      sym__dedent,
+    STATE(26), 1,
+      aux_sym_block_repeat1,
+    STATE(53), 1,
+      sym_statement,
+    STATE(55), 3,
+      sym_let_statement,
+      sym_const_statement,
+      sym_return_statement,
+  [387] = 7,
+    ACTIONS(69), 1,
+      anon_sym_LET,
+    ACTIONS(71), 1,
+      anon_sym_CONST,
+    ACTIONS(73), 1,
+      anon_sym_RETURN,
+    ACTIONS(83), 1,
+      sym__newline,
+    STATE(27), 1,
+      aux_sym_block_repeat1,
+    STATE(35), 1,
+      sym_statement,
+    STATE(55), 3,
+      sym_let_statement,
+      sym_const_statement,
+      sym_return_statement,
+  [411] = 7,
+    ACTIONS(69), 1,
+      anon_sym_LET,
+    ACTIONS(71), 1,
+      anon_sym_CONST,
+    ACTIONS(73), 1,
+      anon_sym_RETURN,
+    ACTIONS(85), 1,
+      sym__newline,
+    STATE(19), 1,
+      aux_sym_block_repeat1,
+    STATE(28), 1,
+      sym_statement,
+    STATE(55), 3,
+      sym_let_statement,
+      sym_const_statement,
+      sym_return_statement,
+  [435] = 7,
+    ACTIONS(69), 1,
+      anon_sym_LET,
+    ACTIONS(71), 1,
+      anon_sym_CONST,
+    ACTIONS(73), 1,
+      anon_sym_RETURN,
+    ACTIONS(83), 1,
+      sym__newline,
+    STATE(27), 1,
+      aux_sym_block_repeat1,
+    STATE(53), 1,
+      sym_statement,
+    STATE(55), 3,
+      sym_let_statement,
+      sym_const_statement,
+      sym_return_statement,
+  [459] = 5,
+    ACTIONS(87), 1,
+      ts_builtin_sym_end,
+    ACTIONS(89), 1,
+      anon_sym_MODULE,
+    ACTIONS(92), 1,
+      anon_sym_FUNC,
+    ACTIONS(95), 1,
+      sym__newline,
+    STATE(22), 4,
+      sym__declaration,
+      sym_module_declaration,
+      sym_function_declaration,
+      aux_sym_source_file_repeat1,
+  [478] = 5,
     ACTIONS(5), 1,
       anon_sym_MODULE,
     ACTIONS(7), 1,
       anon_sym_FUNC,
-    ACTIONS(53), 1,
+    ACTIONS(98), 1,
       ts_builtin_sym_end,
-    ACTIONS(55), 1,
+    ACTIONS(100), 1,
       sym__newline,
-    STATE(14), 4,
+    STATE(22), 4,
       sym__declaration,
       sym_module_declaration,
       sym_function_declaration,
       aux_sym_source_file_repeat1,
-  [282] = 5,
-    ACTIONS(57), 1,
-      ts_builtin_sym_end,
-    ACTIONS(59), 1,
-      anon_sym_MODULE,
-    ACTIONS(62), 1,
-      anon_sym_FUNC,
-    ACTIONS(65), 1,
-      sym__newline,
-    STATE(14), 4,
-      sym__declaration,
-      sym_module_declaration,
-      sym_function_declaration,
-      aux_sym_source_file_repeat1,
-  [301] = 1,
-    ACTIONS(68), 7,
-      sym__newline,
-      sym__dedent,
-      anon_sym_MUL,
-      anon_sym_DIV,
-      anon_sym_MOD,
-      anon_sym_ADD,
-      anon_sym_SUB,
-  [311] = 3,
-    ACTIONS(72), 2,
-      anon_sym_ADD,
-      anon_sym_SUB,
-    ACTIONS(74), 2,
-      sym__newline,
-      sym__dedent,
-    ACTIONS(70), 3,
-      anon_sym_MUL,
-      anon_sym_DIV,
-      anon_sym_MOD,
-  [325] = 3,
-    STATE(19), 1,
+  [497] = 3,
+    STATE(5), 1,
       sym_boolean,
-    ACTIONS(15), 2,
+    ACTIONS(45), 2,
       anon_sym_true,
       anon_sym_false,
-    ACTIONS(76), 4,
+    ACTIONS(102), 4,
       sym_number,
       sym_string,
       sym_none,
       sym_identifier,
-  [339] = 3,
-    ACTIONS(72), 2,
-      anon_sym_ADD,
-      anon_sym_SUB,
-    ACTIONS(78), 2,
-      sym__newline,
-      sym__dedent,
-    ACTIONS(70), 3,
-      anon_sym_MUL,
-      anon_sym_DIV,
-      anon_sym_MOD,
-  [353] = 1,
-    ACTIONS(80), 7,
-      sym__newline,
-      sym__dedent,
-      anon_sym_MUL,
-      anon_sym_DIV,
-      anon_sym_MOD,
-      anon_sym_ADD,
-      anon_sym_SUB,
-  [363] = 2,
-    ACTIONS(70), 3,
-      anon_sym_MUL,
-      anon_sym_DIV,
-      anon_sym_MOD,
-    ACTIONS(82), 4,
-      sym__newline,
-      sym__dedent,
-      anon_sym_ADD,
-      anon_sym_SUB,
-  [375] = 1,
-    ACTIONS(82), 7,
-      sym__newline,
-      sym__dedent,
-      anon_sym_MUL,
-      anon_sym_DIV,
-      anon_sym_MOD,
-      anon_sym_ADD,
-      anon_sym_SUB,
-  [385] = 3,
-    ACTIONS(72), 2,
-      anon_sym_ADD,
-      anon_sym_SUB,
-    ACTIONS(84), 2,
-      sym__newline,
-      sym__dedent,
-    ACTIONS(70), 3,
-      anon_sym_MUL,
-      anon_sym_DIV,
-      anon_sym_MOD,
-  [399] = 2,
-    STATE(56), 1,
+  [511] = 2,
+    STATE(58), 1,
       sym_type,
-    ACTIONS(86), 5,
+    ACTIONS(104), 5,
       anon_sym_int,
       anon_sym_float,
       anon_sym_string,
       anon_sym_bool,
       sym_identifier,
-  [410] = 3,
-    ACTIONS(90), 1,
-      sym__newline,
-    STATE(24), 1,
-      aux_sym_block_repeat1,
-    ACTIONS(88), 4,
-      sym__dedent,
-      anon_sym_LET,
-      anon_sym_CONST,
-      anon_sym_RETURN,
-  [423] = 3,
-    ACTIONS(93), 1,
-      sym__newline,
-    STATE(25), 1,
-      aux_sym_block_repeat1,
-    ACTIONS(88), 3,
-      anon_sym_LET,
-      anon_sym_CONST,
-      anon_sym_RETURN,
-  [435] = 4,
-    ACTIONS(96), 1,
-      sym__newline,
-    ACTIONS(98), 1,
-      sym__dedent,
-    STATE(7), 1,
-      aux_sym_block_repeat1,
-    STATE(32), 1,
-      aux_sym_block_repeat2,
-  [448] = 1,
-    ACTIONS(100), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [455] = 1,
-    ACTIONS(102), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [462] = 1,
-    ACTIONS(104), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [469] = 4,
-    ACTIONS(106), 1,
-      anon_sym_RPAREN,
+  [522] = 3,
     ACTIONS(108), 1,
+      sym__newline,
+    STATE(26), 1,
+      aux_sym_block_repeat1,
+    ACTIONS(106), 4,
+      sym__dedent,
+      anon_sym_LET,
+      anon_sym_CONST,
+      anon_sym_RETURN,
+  [535] = 3,
+    ACTIONS(111), 1,
+      sym__newline,
+    STATE(27), 1,
+      aux_sym_block_repeat1,
+    ACTIONS(106), 3,
+      anon_sym_LET,
+      anon_sym_CONST,
+      anon_sym_RETURN,
+  [547] = 4,
+    ACTIONS(114), 1,
+      sym__newline,
+    ACTIONS(116), 1,
+      sym__dedent,
+    STATE(16), 1,
+      aux_sym_block_repeat1,
+    STATE(34), 1,
+      aux_sym_block_repeat2,
+  [560] = 1,
+    ACTIONS(118), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [567] = 1,
+    ACTIONS(120), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [574] = 1,
+    ACTIONS(122), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [581] = 4,
+    ACTIONS(124), 1,
+      anon_sym_RPAREN,
+    ACTIONS(126), 1,
       sym_identifier,
-    STATE(43), 1,
-      sym_parameter,
-    STATE(59), 1,
-      sym_parameter_list,
-  [482] = 1,
-    ACTIONS(110), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [489] = 4,
-    ACTIONS(43), 1,
-      sym__dedent,
-    ACTIONS(112), 1,
-      sym__newline,
-    STATE(9), 1,
-      aux_sym_block_repeat1,
-    STATE(36), 1,
-      aux_sym_block_repeat2,
-  [502] = 4,
-    ACTIONS(43), 1,
-      sym__dedent,
-    ACTIONS(112), 1,
-      sym__newline,
-    STATE(9), 1,
-      aux_sym_block_repeat1,
-    STATE(37), 1,
-      aux_sym_block_repeat2,
-  [515] = 1,
-    ACTIONS(114), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [522] = 1,
-    ACTIONS(116), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [529] = 4,
-    ACTIONS(118), 1,
-      sym__newline,
-    ACTIONS(121), 1,
-      sym__dedent,
-    STATE(12), 1,
-      aux_sym_block_repeat1,
-    STATE(36), 1,
-      aux_sym_block_repeat2,
-  [542] = 4,
-    ACTIONS(47), 1,
-      sym__dedent,
-    ACTIONS(123), 1,
-      sym__newline,
-    STATE(8), 1,
-      aux_sym_block_repeat1,
-    STATE(36), 1,
-      aux_sym_block_repeat2,
-  [555] = 1,
-    ACTIONS(125), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [562] = 1,
-    ACTIONS(127), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [569] = 1,
-    ACTIONS(129), 4,
-      sym__newline,
-      ts_builtin_sym_end,
-      anon_sym_MODULE,
-      anon_sym_FUNC,
-  [576] = 3,
-    ACTIONS(131), 1,
-      anon_sym_RPAREN,
-    ACTIONS(133), 1,
-      anon_sym_COMMA,
-    STATE(41), 1,
-      aux_sym_parameter_list_repeat1,
-  [586] = 3,
-    ACTIONS(136), 1,
-      sym__indent,
-    ACTIONS(138), 1,
-      sym__eof,
-    STATE(38), 1,
-      sym_block,
-  [596] = 3,
-    ACTIONS(140), 1,
-      anon_sym_RPAREN,
-    ACTIONS(142), 1,
-      anon_sym_COMMA,
     STATE(46), 1,
-      aux_sym_parameter_list_repeat1,
-  [606] = 3,
+      sym_parameter,
+    STATE(68), 1,
+      sym_parameter_list,
+  [594] = 1,
+    ACTIONS(128), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [601] = 4,
+    ACTIONS(77), 1,
+      sym__dedent,
+    ACTIONS(130), 1,
+      sym__newline,
+    STATE(17), 1,
+      aux_sym_block_repeat1,
+    STATE(38), 1,
+      aux_sym_block_repeat2,
+  [614] = 4,
+    ACTIONS(77), 1,
+      sym__dedent,
+    ACTIONS(130), 1,
+      sym__newline,
+    STATE(17), 1,
+      aux_sym_block_repeat1,
+    STATE(39), 1,
+      aux_sym_block_repeat2,
+  [627] = 1,
+    ACTIONS(132), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [634] = 1,
+    ACTIONS(134), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [641] = 4,
     ACTIONS(136), 1,
+      sym__newline,
+    ACTIONS(139), 1,
+      sym__dedent,
+    STATE(21), 1,
+      aux_sym_block_repeat1,
+    STATE(38), 1,
+      aux_sym_block_repeat2,
+  [654] = 4,
+    ACTIONS(79), 1,
+      sym__dedent,
+    ACTIONS(141), 1,
+      sym__newline,
+    STATE(18), 1,
+      aux_sym_block_repeat1,
+    STATE(38), 1,
+      aux_sym_block_repeat2,
+  [667] = 1,
+    ACTIONS(143), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [674] = 1,
+    ACTIONS(145), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [681] = 1,
+    ACTIONS(147), 4,
+      sym__newline,
+      ts_builtin_sym_end,
+      anon_sym_MODULE,
+      anon_sym_FUNC,
+  [688] = 3,
+    ACTIONS(149), 1,
       sym__indent,
-    ACTIONS(144), 1,
+    ACTIONS(151), 1,
       sym__eof,
     STATE(40), 1,
       sym_block,
-  [616] = 3,
-    ACTIONS(138), 1,
-      sym__eof,
-    ACTIONS(146), 1,
-      anon_sym_COLON,
-    ACTIONS(148), 1,
-      sym__newline,
-  [626] = 3,
-    ACTIONS(142), 1,
-      anon_sym_COMMA,
-    ACTIONS(150), 1,
-      anon_sym_RPAREN,
-    STATE(41), 1,
-      aux_sym_parameter_list_repeat1,
-  [636] = 3,
-    ACTIONS(152), 1,
-      anon_sym_COLON,
-    ACTIONS(154), 1,
-      sym__newline,
-    ACTIONS(156), 1,
-      sym__eof,
-  [646] = 3,
-    ACTIONS(136), 1,
+  [698] = 3,
+    ACTIONS(149), 1,
       sym__indent,
-    ACTIONS(158), 1,
+    ACTIONS(153), 1,
       sym__eof,
-    STATE(29), 1,
+    STATE(36), 1,
       sym_block,
-  [656] = 2,
-    ACTIONS(162), 1,
+  [708] = 3,
+    ACTIONS(151), 1,
+      sym__eof,
+    ACTIONS(155), 1,
       anon_sym_COLON,
-    ACTIONS(160), 2,
-      anon_sym_RPAREN,
-      anon_sym_COMMA,
-  [664] = 1,
-    ACTIONS(131), 2,
-      anon_sym_RPAREN,
-      anon_sym_COMMA,
-  [669] = 2,
-    ACTIONS(138), 1,
-      sym__eof,
-    ACTIONS(148), 1,
+    ACTIONS(157), 1,
       sym__newline,
-  [676] = 1,
-    ACTIONS(164), 2,
-      sym__newline,
-      sym__dedent,
-  [681] = 1,
-    ACTIONS(166), 2,
+  [718] = 3,
+    ACTIONS(159), 1,
       anon_sym_RPAREN,
+    ACTIONS(161), 1,
       anon_sym_COMMA,
-  [686] = 1,
-    ACTIONS(121), 2,
-      sym__newline,
-      sym__dedent,
-  [691] = 2,
-    ACTIONS(108), 1,
-      sym_identifier,
+    STATE(47), 1,
+      aux_sym_parameter_list_repeat1,
+  [728] = 3,
+    ACTIONS(161), 1,
+      anon_sym_COMMA,
+    ACTIONS(163), 1,
+      anon_sym_RPAREN,
     STATE(50), 1,
-      sym_parameter,
-  [698] = 1,
-    ACTIONS(168), 2,
+      aux_sym_parameter_list_repeat1,
+  [738] = 3,
+    ACTIONS(165), 1,
+      anon_sym_COLON,
+    ACTIONS(167), 1,
+      sym__newline,
+    ACTIONS(169), 1,
+      sym__eof,
+  [748] = 3,
+    ACTIONS(149), 1,
+      sym__indent,
+    ACTIONS(171), 1,
+      sym__eof,
+    STATE(31), 1,
+      sym_block,
+  [758] = 3,
+    ACTIONS(173), 1,
+      anon_sym_RPAREN,
+    ACTIONS(175), 1,
+      anon_sym_COMMA,
+    STATE(50), 1,
+      aux_sym_parameter_list_repeat1,
+  [768] = 2,
+    ACTIONS(180), 1,
+      anon_sym_COLON,
+    ACTIONS(178), 2,
       anon_sym_RPAREN,
       anon_sym_COMMA,
-  [703] = 2,
-    ACTIONS(158), 1,
-      sym__eof,
-    ACTIONS(170), 1,
+  [776] = 2,
+    ACTIONS(126), 1,
+      sym_identifier,
+    STATE(59), 1,
+      sym_parameter,
+  [783] = 1,
+    ACTIONS(139), 2,
       sym__newline,
-  [710] = 1,
-    ACTIONS(172), 1,
-      anon_sym_LPAREN,
-  [714] = 1,
-    ACTIONS(174), 1,
+      sym__dedent,
+  [788] = 2,
+    ACTIONS(151), 1,
+      sym__eof,
+    ACTIONS(157), 1,
+      sym__newline,
+  [795] = 1,
+    ACTIONS(182), 2,
+      sym__newline,
+      sym__dedent,
+  [800] = 1,
+    ACTIONS(184), 2,
       anon_sym_RPAREN,
-  [718] = 1,
-    ACTIONS(176), 1,
-      ts_builtin_sym_end,
-  [722] = 1,
-    ACTIONS(178), 1,
-      sym_identifier,
-  [726] = 1,
-    ACTIONS(180), 1,
-      sym_identifier,
-  [730] = 1,
-    ACTIONS(182), 1,
-      anon_sym_SET,
-  [734] = 1,
-    ACTIONS(184), 1,
-      sym_identifier,
-  [738] = 1,
+      anon_sym_COMMA,
+  [805] = 2,
+    ACTIONS(171), 1,
+      sym__eof,
     ACTIONS(186), 1,
+      sym__newline,
+  [812] = 1,
+    ACTIONS(188), 2,
+      anon_sym_RPAREN,
+      anon_sym_COMMA,
+  [817] = 1,
+    ACTIONS(173), 2,
+      anon_sym_RPAREN,
+      anon_sym_COMMA,
+  [822] = 1,
+    ACTIONS(190), 1,
       anon_sym_SET,
-  [742] = 1,
-    ACTIONS(188), 1,
+  [826] = 1,
+    ACTIONS(192), 1,
+      ts_builtin_sym_end,
+  [830] = 1,
+    ACTIONS(194), 1,
       sym_identifier,
+  [834] = 1,
+    ACTIONS(196), 1,
+      anon_sym_LPAREN,
+  [838] = 1,
+    ACTIONS(198), 1,
+      anon_sym_SET,
+  [842] = 1,
+    ACTIONS(200), 1,
+      sym_identifier,
+  [846] = 1,
+    ACTIONS(202), 1,
+      sym_identifier,
+  [850] = 1,
+    ACTIONS(204), 1,
+      sym_identifier,
+  [854] = 1,
+    ACTIONS(206), 1,
+      anon_sym_RPAREN,
 };
 
 static const uint32_t ts_small_parse_table_map[] = {
   [SMALL_STATE(2)] = 0,
-  [SMALL_STATE(3)] = 22,
-  [SMALL_STATE(4)] = 44,
-  [SMALL_STATE(5)] = 66,
-  [SMALL_STATE(6)] = 88,
-  [SMALL_STATE(7)] = 110,
-  [SMALL_STATE(8)] = 137,
-  [SMALL_STATE(9)] = 164,
-  [SMALL_STATE(10)] = 191,
-  [SMALL_STATE(11)] = 215,
-  [SMALL_STATE(12)] = 239,
-  [SMALL_STATE(13)] = 263,
-  [SMALL_STATE(14)] = 282,
-  [SMALL_STATE(15)] = 301,
-  [SMALL_STATE(16)] = 311,
-  [SMALL_STATE(17)] = 325,
-  [SMALL_STATE(18)] = 339,
-  [SMALL_STATE(19)] = 353,
-  [SMALL_STATE(20)] = 363,
-  [SMALL_STATE(21)] = 375,
-  [SMALL_STATE(22)] = 385,
-  [SMALL_STATE(23)] = 399,
-  [SMALL_STATE(24)] = 410,
-  [SMALL_STATE(25)] = 423,
-  [SMALL_STATE(26)] = 435,
-  [SMALL_STATE(27)] = 448,
-  [SMALL_STATE(28)] = 455,
-  [SMALL_STATE(29)] = 462,
-  [SMALL_STATE(30)] = 469,
-  [SMALL_STATE(31)] = 482,
-  [SMALL_STATE(32)] = 489,
-  [SMALL_STATE(33)] = 502,
-  [SMALL_STATE(34)] = 515,
-  [SMALL_STATE(35)] = 522,
-  [SMALL_STATE(36)] = 529,
-  [SMALL_STATE(37)] = 542,
-  [SMALL_STATE(38)] = 555,
-  [SMALL_STATE(39)] = 562,
-  [SMALL_STATE(40)] = 569,
-  [SMALL_STATE(41)] = 576,
-  [SMALL_STATE(42)] = 586,
-  [SMALL_STATE(43)] = 596,
-  [SMALL_STATE(44)] = 606,
-  [SMALL_STATE(45)] = 616,
-  [SMALL_STATE(46)] = 626,
-  [SMALL_STATE(47)] = 636,
-  [SMALL_STATE(48)] = 646,
-  [SMALL_STATE(49)] = 656,
-  [SMALL_STATE(50)] = 664,
-  [SMALL_STATE(51)] = 669,
-  [SMALL_STATE(52)] = 676,
-  [SMALL_STATE(53)] = 681,
-  [SMALL_STATE(54)] = 686,
-  [SMALL_STATE(55)] = 691,
-  [SMALL_STATE(56)] = 698,
-  [SMALL_STATE(57)] = 703,
-  [SMALL_STATE(58)] = 710,
-  [SMALL_STATE(59)] = 714,
-  [SMALL_STATE(60)] = 718,
-  [SMALL_STATE(61)] = 722,
-  [SMALL_STATE(62)] = 726,
-  [SMALL_STATE(63)] = 730,
-  [SMALL_STATE(64)] = 734,
-  [SMALL_STATE(65)] = 738,
-  [SMALL_STATE(66)] = 742,
+  [SMALL_STATE(3)] = 18,
+  [SMALL_STATE(4)] = 42,
+  [SMALL_STATE(5)] = 64,
+  [SMALL_STATE(6)] = 82,
+  [SMALL_STATE(7)] = 102,
+  [SMALL_STATE(8)] = 126,
+  [SMALL_STATE(9)] = 150,
+  [SMALL_STATE(10)] = 168,
+  [SMALL_STATE(11)] = 191,
+  [SMALL_STATE(12)] = 214,
+  [SMALL_STATE(13)] = 237,
+  [SMALL_STATE(14)] = 260,
+  [SMALL_STATE(15)] = 283,
+  [SMALL_STATE(16)] = 306,
+  [SMALL_STATE(17)] = 333,
+  [SMALL_STATE(18)] = 360,
+  [SMALL_STATE(19)] = 387,
+  [SMALL_STATE(20)] = 411,
+  [SMALL_STATE(21)] = 435,
+  [SMALL_STATE(22)] = 459,
+  [SMALL_STATE(23)] = 478,
+  [SMALL_STATE(24)] = 497,
+  [SMALL_STATE(25)] = 511,
+  [SMALL_STATE(26)] = 522,
+  [SMALL_STATE(27)] = 535,
+  [SMALL_STATE(28)] = 547,
+  [SMALL_STATE(29)] = 560,
+  [SMALL_STATE(30)] = 567,
+  [SMALL_STATE(31)] = 574,
+  [SMALL_STATE(32)] = 581,
+  [SMALL_STATE(33)] = 594,
+  [SMALL_STATE(34)] = 601,
+  [SMALL_STATE(35)] = 614,
+  [SMALL_STATE(36)] = 627,
+  [SMALL_STATE(37)] = 634,
+  [SMALL_STATE(38)] = 641,
+  [SMALL_STATE(39)] = 654,
+  [SMALL_STATE(40)] = 667,
+  [SMALL_STATE(41)] = 674,
+  [SMALL_STATE(42)] = 681,
+  [SMALL_STATE(43)] = 688,
+  [SMALL_STATE(44)] = 698,
+  [SMALL_STATE(45)] = 708,
+  [SMALL_STATE(46)] = 718,
+  [SMALL_STATE(47)] = 728,
+  [SMALL_STATE(48)] = 738,
+  [SMALL_STATE(49)] = 748,
+  [SMALL_STATE(50)] = 758,
+  [SMALL_STATE(51)] = 768,
+  [SMALL_STATE(52)] = 776,
+  [SMALL_STATE(53)] = 783,
+  [SMALL_STATE(54)] = 788,
+  [SMALL_STATE(55)] = 795,
+  [SMALL_STATE(56)] = 800,
+  [SMALL_STATE(57)] = 805,
+  [SMALL_STATE(58)] = 812,
+  [SMALL_STATE(59)] = 817,
+  [SMALL_STATE(60)] = 822,
+  [SMALL_STATE(61)] = 826,
+  [SMALL_STATE(62)] = 830,
+  [SMALL_STATE(63)] = 834,
+  [SMALL_STATE(64)] = 838,
+  [SMALL_STATE(65)] = 842,
+  [SMALL_STATE(66)] = 846,
+  [SMALL_STATE(67)] = 850,
+  [SMALL_STATE(68)] = 854,
 };
 
 static const TSParseActionEntry ts_parse_actions[] = {
@@ -1595,94 +1785,103 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [1] = {.entry = {.count = 1, .reusable = false}}, RECOVER(),
   [3] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_source_file, 0, 0, 0),
   [5] = {.entry = {.count = 1, .reusable = true}}, SHIFT(66),
-  [7] = {.entry = {.count = 1, .reusable = true}}, SHIFT(62),
-  [9] = {.entry = {.count = 1, .reusable = true}}, SHIFT(13),
-  [11] = {.entry = {.count = 1, .reusable = false}}, SHIFT(17),
-  [13] = {.entry = {.count = 1, .reusable = true}}, SHIFT(16),
+  [7] = {.entry = {.count = 1, .reusable = true}}, SHIFT(67),
+  [9] = {.entry = {.count = 1, .reusable = true}}, SHIFT(23),
+  [11] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_boolean, 1, 0, 0),
+  [13] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_boolean, 1, 0, 0),
   [15] = {.entry = {.count = 1, .reusable = true}}, SHIFT(15),
-  [17] = {.entry = {.count = 1, .reusable = false}}, SHIFT(16),
-  [19] = {.entry = {.count = 1, .reusable = true}}, SHIFT(18),
-  [21] = {.entry = {.count = 1, .reusable = false}}, SHIFT(18),
-  [23] = {.entry = {.count = 1, .reusable = true}}, SHIFT(22),
-  [25] = {.entry = {.count = 1, .reusable = false}}, SHIFT(22),
-  [27] = {.entry = {.count = 1, .reusable = true}}, SHIFT(21),
-  [29] = {.entry = {.count = 1, .reusable = false}}, SHIFT(21),
-  [31] = {.entry = {.count = 1, .reusable = true}}, SHIFT(20),
-  [33] = {.entry = {.count = 1, .reusable = false}}, SHIFT(20),
-  [35] = {.entry = {.count = 1, .reusable = true}}, SHIFT(64),
-  [37] = {.entry = {.count = 1, .reusable = true}}, SHIFT(61),
-  [39] = {.entry = {.count = 1, .reusable = true}}, SHIFT(2),
-  [41] = {.entry = {.count = 1, .reusable = true}}, SHIFT(24),
-  [43] = {.entry = {.count = 1, .reusable = true}}, SHIFT(35),
-  [45] = {.entry = {.count = 1, .reusable = true}}, SHIFT(27),
-  [47] = {.entry = {.count = 1, .reusable = true}}, SHIFT(39),
-  [49] = {.entry = {.count = 1, .reusable = true}}, SHIFT(11),
-  [51] = {.entry = {.count = 1, .reusable = true}}, SHIFT(25),
-  [53] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_source_file, 1, 0, 0),
-  [55] = {.entry = {.count = 1, .reusable = true}}, SHIFT(14),
-  [57] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0),
-  [59] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0), SHIFT_REPEAT(66),
-  [62] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0), SHIFT_REPEAT(62),
-  [65] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0), SHIFT_REPEAT(14),
-  [68] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_boolean, 1, 0, 0),
-  [70] = {.entry = {.count = 1, .reusable = true}}, SHIFT(5),
-  [72] = {.entry = {.count = 1, .reusable = true}}, SHIFT(6),
-  [74] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_return_statement, 2, 0, 0),
-  [76] = {.entry = {.count = 1, .reusable = true}}, SHIFT(19),
-  [78] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_let_statement, 4, 0, 0),
-  [80] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_unary_expression, 2, 0, 1),
-  [82] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_binary_expression, 3, 0, 2),
-  [84] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_const_statement, 4, 0, 0),
-  [86] = {.entry = {.count = 1, .reusable = true}}, SHIFT(53),
-  [88] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_block_repeat1, 2, 0, 0),
-  [90] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_block_repeat1, 2, 0, 0), SHIFT_REPEAT(24),
-  [93] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_block_repeat1, 2, 0, 0), SHIFT_REPEAT(25),
-  [96] = {.entry = {.count = 1, .reusable = true}}, SHIFT(7),
-  [98] = {.entry = {.count = 1, .reusable = true}}, SHIFT(31),
-  [100] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 6, 0, 0),
-  [102] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_module_declaration, 2, 0, 0),
-  [104] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 7, 0, 0),
-  [106] = {.entry = {.count = 1, .reusable = true}}, SHIFT(47),
-  [108] = {.entry = {.count = 1, .reusable = true}}, SHIFT(49),
-  [110] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 3, 0, 0),
-  [112] = {.entry = {.count = 1, .reusable = true}}, SHIFT(9),
-  [114] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 5, 0, 0),
-  [116] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 4, 0, 0),
-  [118] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_block_repeat2, 2, 0, 0), SHIFT_REPEAT(12),
-  [121] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_block_repeat2, 2, 0, 0),
-  [123] = {.entry = {.count = 1, .reusable = true}}, SHIFT(8),
-  [125] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 6, 0, 0),
-  [127] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 5, 0, 0),
-  [129] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 8, 0, 0),
-  [131] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_parameter_list_repeat1, 2, 0, 0),
-  [133] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_parameter_list_repeat1, 2, 0, 0), SHIFT_REPEAT(55),
-  [136] = {.entry = {.count = 1, .reusable = true}}, SHIFT(10),
-  [138] = {.entry = {.count = 1, .reusable = true}}, SHIFT(38),
-  [140] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter_list, 1, 0, 0),
-  [142] = {.entry = {.count = 1, .reusable = true}}, SHIFT(55),
-  [144] = {.entry = {.count = 1, .reusable = true}}, SHIFT(40),
-  [146] = {.entry = {.count = 1, .reusable = true}}, SHIFT(57),
-  [148] = {.entry = {.count = 1, .reusable = true}}, SHIFT(48),
-  [150] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter_list, 2, 0, 0),
-  [152] = {.entry = {.count = 1, .reusable = true}}, SHIFT(51),
-  [154] = {.entry = {.count = 1, .reusable = true}}, SHIFT(42),
-  [156] = {.entry = {.count = 1, .reusable = true}}, SHIFT(34),
-  [158] = {.entry = {.count = 1, .reusable = true}}, SHIFT(29),
-  [160] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter, 1, 0, 0),
-  [162] = {.entry = {.count = 1, .reusable = true}}, SHIFT(23),
-  [164] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_statement, 1, 0, 0),
-  [166] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_type, 1, 0, 0),
-  [168] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter, 3, 0, 0),
-  [170] = {.entry = {.count = 1, .reusable = true}}, SHIFT(44),
-  [172] = {.entry = {.count = 1, .reusable = true}}, SHIFT(30),
-  [174] = {.entry = {.count = 1, .reusable = true}}, SHIFT(45),
-  [176] = {.entry = {.count = 1, .reusable = true}},  ACCEPT_INPUT(),
-  [178] = {.entry = {.count = 1, .reusable = true}}, SHIFT(65),
-  [180] = {.entry = {.count = 1, .reusable = true}}, SHIFT(58),
-  [182] = {.entry = {.count = 1, .reusable = true}}, SHIFT(3),
-  [184] = {.entry = {.count = 1, .reusable = true}}, SHIFT(63),
-  [186] = {.entry = {.count = 1, .reusable = true}}, SHIFT(4),
-  [188] = {.entry = {.count = 1, .reusable = true}}, SHIFT(28),
+  [17] = {.entry = {.count = 1, .reusable = true}}, SHIFT(14),
+  [19] = {.entry = {.count = 1, .reusable = true}}, SHIFT(12),
+  [21] = {.entry = {.count = 1, .reusable = false}}, SHIFT(12),
+  [23] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_return_statement, 2, 0, 0),
+  [25] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_comparison_expression, 3, 0, 2),
+  [27] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_comparison_expression, 3, 0, 2),
+  [29] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_unary_expression, 2, 0, 1),
+  [31] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_unary_expression, 2, 0, 1),
+  [33] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_binary_expression, 3, 0, 2),
+  [35] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_binary_expression, 3, 0, 2),
+  [37] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_const_statement, 4, 0, 0),
+  [39] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_let_statement, 4, 0, 0),
+  [41] = {.entry = {.count = 1, .reusable = false}}, SHIFT(24),
+  [43] = {.entry = {.count = 1, .reusable = true}}, SHIFT(3),
+  [45] = {.entry = {.count = 1, .reusable = true}}, SHIFT(2),
+  [47] = {.entry = {.count = 1, .reusable = false}}, SHIFT(3),
+  [49] = {.entry = {.count = 1, .reusable = true}}, SHIFT(8),
+  [51] = {.entry = {.count = 1, .reusable = false}}, SHIFT(8),
+  [53] = {.entry = {.count = 1, .reusable = true}}, SHIFT(4),
+  [55] = {.entry = {.count = 1, .reusable = false}}, SHIFT(4),
+  [57] = {.entry = {.count = 1, .reusable = true}}, SHIFT(7),
+  [59] = {.entry = {.count = 1, .reusable = false}}, SHIFT(7),
+  [61] = {.entry = {.count = 1, .reusable = true}}, SHIFT(6),
+  [63] = {.entry = {.count = 1, .reusable = false}}, SHIFT(6),
+  [65] = {.entry = {.count = 1, .reusable = true}}, SHIFT(9),
+  [67] = {.entry = {.count = 1, .reusable = false}}, SHIFT(9),
+  [69] = {.entry = {.count = 1, .reusable = true}}, SHIFT(62),
+  [71] = {.entry = {.count = 1, .reusable = true}}, SHIFT(65),
+  [73] = {.entry = {.count = 1, .reusable = true}}, SHIFT(10),
+  [75] = {.entry = {.count = 1, .reusable = true}}, SHIFT(26),
+  [77] = {.entry = {.count = 1, .reusable = true}}, SHIFT(37),
+  [79] = {.entry = {.count = 1, .reusable = true}}, SHIFT(41),
+  [81] = {.entry = {.count = 1, .reusable = true}}, SHIFT(29),
+  [83] = {.entry = {.count = 1, .reusable = true}}, SHIFT(27),
+  [85] = {.entry = {.count = 1, .reusable = true}}, SHIFT(19),
+  [87] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0),
+  [89] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0), SHIFT_REPEAT(66),
+  [92] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0), SHIFT_REPEAT(67),
+  [95] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_source_file_repeat1, 2, 0, 0), SHIFT_REPEAT(22),
+  [98] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_source_file, 1, 0, 0),
+  [100] = {.entry = {.count = 1, .reusable = true}}, SHIFT(22),
+  [102] = {.entry = {.count = 1, .reusable = true}}, SHIFT(5),
+  [104] = {.entry = {.count = 1, .reusable = true}}, SHIFT(56),
+  [106] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_block_repeat1, 2, 0, 0),
+  [108] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_block_repeat1, 2, 0, 0), SHIFT_REPEAT(26),
+  [111] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_block_repeat1, 2, 0, 0), SHIFT_REPEAT(27),
+  [114] = {.entry = {.count = 1, .reusable = true}}, SHIFT(16),
+  [116] = {.entry = {.count = 1, .reusable = true}}, SHIFT(33),
+  [118] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 6, 0, 0),
+  [120] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_module_declaration, 2, 0, 0),
+  [122] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 7, 0, 0),
+  [124] = {.entry = {.count = 1, .reusable = true}}, SHIFT(48),
+  [126] = {.entry = {.count = 1, .reusable = true}}, SHIFT(51),
+  [128] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 3, 0, 0),
+  [130] = {.entry = {.count = 1, .reusable = true}}, SHIFT(17),
+  [132] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 8, 0, 0),
+  [134] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 4, 0, 0),
+  [136] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_block_repeat2, 2, 0, 0), SHIFT_REPEAT(21),
+  [139] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_block_repeat2, 2, 0, 0),
+  [141] = {.entry = {.count = 1, .reusable = true}}, SHIFT(18),
+  [143] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 6, 0, 0),
+  [145] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_block, 5, 0, 0),
+  [147] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_declaration, 5, 0, 0),
+  [149] = {.entry = {.count = 1, .reusable = true}}, SHIFT(20),
+  [151] = {.entry = {.count = 1, .reusable = true}}, SHIFT(40),
+  [153] = {.entry = {.count = 1, .reusable = true}}, SHIFT(36),
+  [155] = {.entry = {.count = 1, .reusable = true}}, SHIFT(57),
+  [157] = {.entry = {.count = 1, .reusable = true}}, SHIFT(49),
+  [159] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter_list, 1, 0, 0),
+  [161] = {.entry = {.count = 1, .reusable = true}}, SHIFT(52),
+  [163] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter_list, 2, 0, 0),
+  [165] = {.entry = {.count = 1, .reusable = true}}, SHIFT(54),
+  [167] = {.entry = {.count = 1, .reusable = true}}, SHIFT(43),
+  [169] = {.entry = {.count = 1, .reusable = true}}, SHIFT(42),
+  [171] = {.entry = {.count = 1, .reusable = true}}, SHIFT(31),
+  [173] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_parameter_list_repeat1, 2, 0, 0),
+  [175] = {.entry = {.count = 2, .reusable = true}}, REDUCE(aux_sym_parameter_list_repeat1, 2, 0, 0), SHIFT_REPEAT(52),
+  [178] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter, 1, 0, 0),
+  [180] = {.entry = {.count = 1, .reusable = true}}, SHIFT(25),
+  [182] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_statement, 1, 0, 0),
+  [184] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_type, 1, 0, 0),
+  [186] = {.entry = {.count = 1, .reusable = true}}, SHIFT(44),
+  [188] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_parameter, 3, 0, 0),
+  [190] = {.entry = {.count = 1, .reusable = true}}, SHIFT(11),
+  [192] = {.entry = {.count = 1, .reusable = true}},  ACCEPT_INPUT(),
+  [194] = {.entry = {.count = 1, .reusable = true}}, SHIFT(60),
+  [196] = {.entry = {.count = 1, .reusable = true}}, SHIFT(32),
+  [198] = {.entry = {.count = 1, .reusable = true}}, SHIFT(13),
+  [200] = {.entry = {.count = 1, .reusable = true}}, SHIFT(64),
+  [202] = {.entry = {.count = 1, .reusable = true}}, SHIFT(30),
+  [204] = {.entry = {.count = 1, .reusable = true}}, SHIFT(63),
+  [206] = {.entry = {.count = 1, .reusable = true}}, SHIFT(45),
 };
 
 enum ts_external_scanner_symbol_identifiers {

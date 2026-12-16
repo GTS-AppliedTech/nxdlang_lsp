@@ -1,0 +1,103 @@
+==================
+Greater than comparison
+==================
+
+FUNC TEST()
+  LET RESULT SET 10 GT 5
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (number)
+            right: (number)))))))
+
+==================
+Arithmetic before comparison
+==================
+
+FUNC TEST()
+  LET RESULT SET 10 ADD 5 GT 12
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (binary_expression
+              left: (number)
+              right: (number))
+            right: (number)))))))
+
+==================
+Equality and inequality
+==================
+
+FUNC TEST()
+  LET EQUAL SET 10 EQ 10
+  LET DIFFERENT SET 10 NEQ 5
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (number)
+            right: (number))))
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (number)
+            right: (number)))))))
+
+==================
+Ordering comparisons
+==================
+
+FUNC TEST()
+  LET LESS SET 5 LT 10
+  LET GREATER_EQUAL SET 10 GTE 10
+  LET LESS_EQUAL SET 5 LTE 10
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (number)
+            right: (number))))
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (number)
+            right: (number))))
+      (statement
+        (let_statement
+          (identifier)
+          (comparison_expression
+            left: (number)
+            right: (number)))))))
+
