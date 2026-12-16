@@ -167,7 +167,24 @@ FUNC TEST()
           (ping_expression
             target: (identifier)))))))
 
+==================
+ESC cancellation expression
+==================
 
+FUNC TEST()
+  LET CANCELLED SET ESC TASK_HANDLE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (esc_expression
+            target: (identifier)))))))
 
 
 
