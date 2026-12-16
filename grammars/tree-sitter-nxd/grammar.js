@@ -88,6 +88,7 @@ module.exports = grammar({
       $.spawn_statement,
       $.send_statement,
       $.recv_statement,
+      $.await_statement,
     ),
 
     let_statement: $ => seq(
@@ -199,6 +200,16 @@ module.exports = grammar({
     field("source", $.identifier)
     ),
 
+    await_statement: $ => seq(
+    "AWAIT",
+    field("target", $._expression)
+    ),
+
+    await_expression: $ => prec.right(3, seq(
+    "AWAIT",
+    field("target", $._expression)
+    )),
+
     recv_expression: $ => prec.right(3, seq(
     "RECV",
     field("source", $._expression)
@@ -227,6 +238,7 @@ module.exports = grammar({
       $.object_initializer,
       $.spawn_expression,
       $.recv_expression,
+      $.await_expression,
     ),
 
     list_literal: $ => seq(

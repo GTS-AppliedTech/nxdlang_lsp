@@ -112,9 +112,41 @@ FUNC TEST()
           (recv_expression
             source: (identifier)))))))
 
+==================
+AWAIT statement
+==================
 
+FUNC TEST()
+  AWAIT TASK_RESULT
 
+---
 
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (await_statement
+          target: (identifier))))))
+
+==================
+AWAIT expression
+==================
+
+FUNC TEST()
+  LET RESULT SET AWAIT TASK_RESULT
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (await_expression
+            target: (identifier)))))))
 
 
 
