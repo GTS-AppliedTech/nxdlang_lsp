@@ -83,3 +83,84 @@ FUNC TEST()
                     (return_statement
                       (identifier))))))))))))
 
+==================
+Basic LOOP statement
+==================
+
+FUNC TEST()
+  LOOP
+    LET VALUE SET 10
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (loop_statement
+          body: (block
+            (statement
+              (let_statement
+                (identifier)
+                (number)))))))))
+
+==================
+LOOP with multiple statements
+==================
+
+FUNC TEST()
+  LOOP
+    LET VALUE SET 10
+    LET RESULT SET VALUE ADD 5
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (loop_statement
+          body: (block
+            (statement
+              (let_statement
+                (identifier)
+                (number)))
+            (statement
+              (let_statement
+                (identifier)
+                (binary_expression
+                  left: (identifier)
+                  right: (number))))))))))
+
+==================
+Nested LOOP statements
+==================
+
+FUNC TEST()
+  LOOP
+    LOOP
+      LET VALUE SET 10
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (loop_statement
+          body: (block
+            (statement
+              (loop_statement
+                body: (block
+                  (statement
+                    (let_statement
+                      (identifier)
+                      (number))))))))))))
+
+
+
+
+                      

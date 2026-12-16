@@ -82,6 +82,7 @@ module.exports = grammar({
       $.const_statement,
       $.return_statement,
       $.if_statement,
+      $.loop_statement,
     ),
 
     let_statement: $ => seq(
@@ -115,6 +116,13 @@ module.exports = grammar({
         $._newline,
         field("alternative", $.block)
     ))
+    ),
+
+    loop_statement: $ => seq(
+    "LOOP",
+    optional(":"),
+    $._newline,
+    field("body", $.block)
     ),
 
     _expression: $ => choice(
