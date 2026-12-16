@@ -76,9 +76,41 @@ FUNC TEST()
             right: (number))
           target: (identifier))))))
 
+==================
+RECV statement
+==================
 
+FUNC TEST()
+  RECV CHANNEL
 
+---
 
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (recv_statement
+          source: (identifier))))))
+
+==================
+RECV expression
+==================
+
+FUNC TEST()
+  LET RESULT SET RECV CHANNEL
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (recv_expression
+            source: (identifier)))))))
 
 
 
