@@ -46,7 +46,7 @@ module.exports = grammar({
         )
     )
     ),
-    
+
     block: $ => seq(
     $._indent,
     repeat($._newline),
@@ -108,7 +108,33 @@ module.exports = grammar({
       $.string,
       $.boolean,
       $.none,
+      $.binary_expression,
+      $.unary_expression,
     ),
+
+    binary_expression: $ => choice(
+    prec.left(2, seq(
+        field("left", $._expression),
+        field("operator", choice("MUL", "DIV", "MOD")),
+        field("right", $._expression)
+    )),
+    prec.left(1, seq(
+        field("left", $._expression),
+        field("operator", choice("ADD", "SUB")),
+        field("right", $._expression)
+    ))
+    ),
+
+    unary_expression: $ => prec(3, seq(
+    field("operator", "SUB"),
+    field("operand", choice(
+        $.identifier,
+        $.number,
+        $.string,
+        $.boolean,
+        $.none
+    ))
+    )),
 
     number: $ => /\d+(\.\d+)?/,
 

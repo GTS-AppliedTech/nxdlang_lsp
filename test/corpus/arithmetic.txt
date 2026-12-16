@@ -1,0 +1,104 @@
+==================
+Addition expression
+==================
+
+FUNC TEST()
+  LET RESULT SET 10 ADD 5
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (binary_expression
+            left: (number)
+            right: (number)))))))
+
+==================
+Multiplication before addition
+==================
+
+FUNC TEST()
+  LET RESULT SET 10 ADD 5 MUL 2
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (binary_expression
+            left: (number)
+            right: (binary_expression
+              left: (number)
+              right: (number))))))))
+
+==================
+Left associative subtraction
+==================
+
+FUNC TEST()
+  LET RESULT SET 20 SUB 5 SUB 3
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (binary_expression
+            left: (binary_expression
+              left: (number)
+              right: (number))
+            right: (number)))))))
+
+==================
+Unary subtraction
+==================
+
+FUNC TEST()
+  LET VALUE SET SUB 5
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (unary_expression
+            operand: (number)))))))
+
+==================
+Binary subtraction with unary negation
+==================
+
+FUNC TEST()
+  LET RESULT SET 20 SUB SUB 5
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (binary_expression
+            left: (number)
+            right: (unary_expression
+              operand: (number))))))))
+
