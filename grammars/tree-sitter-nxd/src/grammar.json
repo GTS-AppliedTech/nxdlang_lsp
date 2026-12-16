@@ -368,6 +368,10 @@
         {
           "type": "SYMBOL",
           "name": "logical_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pipeline_expression"
         }
       ]
     },
@@ -605,6 +609,35 @@
             "content": {
               "type": "SYMBOL",
               "name": "_expression"
+            }
+          }
+        ]
+      }
+    },
+    "pipeline_expression": {
+      "type": "PREC_LEFT",
+      "value": -2,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "PIPE"
+          },
+          {
+            "type": "FIELD",
+            "name": "function",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
             }
           }
         ]
