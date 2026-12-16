@@ -1,0 +1,41 @@
+==================
+ENUM with multiple variants
+==================
+
+TYPE STATUS ENUM:
+  PENDING
+  ACTIVE
+  COMPLETED
+
+---
+
+(source_file
+  (enum_declaration
+    name: (identifier)
+    (enum_variant
+      (identifier))
+    (enum_variant
+      (identifier))
+    (enum_variant
+      (identifier))))
+
+==================
+ENUM with optional commas
+==================
+
+TYPE STATUS ENUM:
+  PENDING,
+  ACTIVE,
+  COMPLETED,
+
+---
+
+(source_file
+  (enum_declaration
+    name: (identifier)
+    (enum_variant
+      (identifier))
+    (enum_variant
+      (identifier))
+    (enum_variant
+      (identifier))))
