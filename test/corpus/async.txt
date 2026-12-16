@@ -1,0 +1,59 @@
+==================
+SPAWN function call statement
+==================
+
+FUNC TEST()
+  SPAWN PROCESS(VALUE)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (spawn_statement
+          call: (call_expression
+            function: (identifier)
+            (identifier)))))))
+
+==================
+SPAWN function call expression
+==================
+
+FUNC TEST()
+  LET RESULT SET SPAWN PROCESS(VALUE)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (spawn_expression
+            target: (call_expression
+              function: (identifier)
+              (identifier))))))))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
