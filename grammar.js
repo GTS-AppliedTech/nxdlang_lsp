@@ -55,7 +55,11 @@ module.exports = grammar({
     "(",
     optional($.parameter_list),
     ")",
-    optional(":"),
+    choice(
+    seq(":", field("return_type", $.type)),
+    ":",
+    blank()
+    ),
     choice(
         seq(
         $._newline,
