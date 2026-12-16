@@ -148,7 +148,24 @@ FUNC TEST()
           (await_expression
             target: (identifier)))))))
 
+==================
+PING expression
+==================
 
+FUNC TEST()
+  LET CONNECTED SET PING SERVER
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (ping_expression
+            target: (identifier)))))))
 
 
 
