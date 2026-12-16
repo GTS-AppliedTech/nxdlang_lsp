@@ -865,6 +865,35 @@
         ]
       }
     },
+    "timeout_expression": {
+      "type": "PREC_RIGHT",
+      "value": 3,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "TIMEOUT"
+          },
+          {
+            "type": "FIELD",
+            "name": "target",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "duration",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          }
+        ]
+      }
+    },
     "recv_expression": {
       "type": "PREC_RIGHT",
       "value": 3,
@@ -989,6 +1018,10 @@
         {
           "type": "SYMBOL",
           "name": "esc_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "timeout_expression"
         }
       ]
     },
@@ -1147,25 +1180,29 @@
       ]
     },
     "object_initializer": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "type",
-          "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+      "type": "PREC",
+      "value": 4,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "type",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "fields",
+            "content": {
+              "type": "SYMBOL",
+              "name": "map_literal"
+            }
           }
-        },
-        {
-          "type": "FIELD",
-          "name": "fields",
-          "content": {
-            "type": "SYMBOL",
-            "name": "map_literal"
-          }
-        }
-      ]
+        ]
+      }
     },
     "map_entry": {
       "type": "SEQ",

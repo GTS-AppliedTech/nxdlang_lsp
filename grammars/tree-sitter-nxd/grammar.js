@@ -220,6 +220,12 @@ module.exports = grammar({
     field("target", $._expression)
     )),
 
+    timeout_expression: $ => prec.right(3, seq(
+    "TIMEOUT",
+    field("target", $._expression),
+    field("duration", $._expression)
+    )),
+
     recv_expression: $ => prec.right(3, seq(
     "RECV",
     field("source", $._expression)
@@ -251,6 +257,7 @@ module.exports = grammar({
       $.await_expression,
       $.ping_expression,
       $.esc_expression,
+      $.timeout_expression,
     ),
 
     list_literal: $ => seq(
@@ -281,10 +288,10 @@ module.exports = grammar({
     "}"
     ),
 
-    object_initializer: $ => seq(
+    object_initializer: $ => prec(4, seq(
     field("type", $.identifier),
     field("fields", $.map_literal)
-    ),
+    )),
 
     map_entry: $ => seq(
     field("key", choice(
