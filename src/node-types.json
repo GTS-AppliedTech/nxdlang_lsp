@@ -32,6 +32,10 @@
             "named": true
           },
           {
+            "type": "map_literal",
+            "named": true
+          },
+          {
             "type": "none",
             "named": true
           },
@@ -108,6 +112,10 @@
             "named": true
           },
           {
+            "type": "map_literal",
+            "named": true
+          },
+          {
             "type": "none",
             "named": true
           },
@@ -181,6 +189,10 @@
           },
           {
             "type": "logical_expression",
+            "named": true
+          },
+          {
+            "type": "map_literal",
             "named": true
           },
           {
@@ -284,6 +296,10 @@
             "named": true
           },
           {
+            "type": "map_literal",
+            "named": true
+          },
+          {
             "type": "none",
             "named": true
           },
@@ -341,6 +357,10 @@
         },
         {
           "type": "logical_expression",
+          "named": true
+        },
+        {
+          "type": "map_literal",
           "named": true
         },
         {
@@ -422,6 +442,10 @@
           "named": true
         },
         {
+          "type": "map_literal",
+          "named": true
+        },
+        {
           "type": "none",
           "named": true
         },
@@ -477,6 +501,10 @@
           "named": true
         },
         {
+          "type": "map_literal",
+          "named": true
+        },
+        {
           "type": "none",
           "named": true
         },
@@ -529,6 +557,10 @@
           },
           {
             "type": "logical_expression",
+            "named": true
+          },
+          {
+            "type": "map_literal",
             "named": true
           },
           {
@@ -596,6 +628,10 @@
             "named": true
           },
           {
+            "type": "map_literal",
+            "named": true
+          },
+          {
             "type": "none",
             "named": true
           },
@@ -617,6 +653,99 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "map_entry",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "lowercase_name",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "comparison_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "list_literal",
+            "named": true
+          },
+          {
+            "type": "logical_expression",
+            "named": true
+          },
+          {
+            "type": "map_literal",
+            "named": true
+          },
+          {
+            "type": "none",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "pipeline_expression",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "map_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "map_entry",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -711,6 +840,10 @@
             "named": true
           },
           {
+            "type": "map_literal",
+            "named": true
+          },
+          {
             "type": "none",
             "named": true
           },
@@ -764,6 +897,10 @@
         },
         {
           "type": "logical_expression",
+          "named": true
+        },
+        {
+          "type": "map_literal",
           "named": true
         },
         {
@@ -1022,6 +1159,10 @@
     "named": false
   },
   {
+    "type": "lowercase_name",
+    "named": true
+  },
+  {
     "type": "none",
     "named": true
   },
@@ -1039,6 +1180,14 @@
   },
   {
     "type": "true",
+    "named": false
+  },
+  {
+    "type": "{",
+    "named": false
+  },
+  {
+    "type": "}",
     "named": false
   }
 ]
