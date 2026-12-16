@@ -210,6 +210,11 @@ module.exports = grammar({
     field("target", $._expression)
     )),
 
+    ping_expression: $ => prec.right(3, seq(
+    "PING",
+    field("target", $._expression)
+    )),
+
     recv_expression: $ => prec.right(3, seq(
     "RECV",
     field("source", $._expression)
@@ -239,6 +244,7 @@ module.exports = grammar({
       $.spawn_expression,
       $.recv_expression,
       $.await_expression,
+      $.ping_expression,
     ),
 
     list_literal: $ => seq(
