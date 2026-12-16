@@ -116,6 +116,7 @@ module.exports = grammar({
       $.list_literal,
       $.map_literal,
       $.call_expression,
+      $.member_expression,
     ),
 
     list_literal: $ => seq(
@@ -167,6 +168,12 @@ module.exports = grammar({
     )),
     ")"
     ),
+
+    member_expression: $ => prec.left(4, seq(
+    field("object", $._expression),
+    ".",
+    field("member", $.identifier)
+    )),
 
     binary_expression: $ => choice(
     prec.left(2, seq(

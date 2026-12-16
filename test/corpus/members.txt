@@ -1,0 +1,47 @@
+==================
+Basic member access
+==================
+
+FUNC TEST()
+  LET VALUE SET ENGINE.STATUS
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (member_expression
+            object: (identifier)
+            member: (identifier)))))))
+
+==================
+Chained member access
+==================
+
+FUNC TEST()
+  LET VALUE SET VEHICLE.ENGINE.TEMPERATURE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (member_expression
+            object: (member_expression
+              object: (identifier)
+              member: (identifier))
+            member: (identifier)))))))
+
+
+
+
+
+
