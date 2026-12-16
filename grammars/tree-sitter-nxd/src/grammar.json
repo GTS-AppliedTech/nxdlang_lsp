@@ -292,6 +292,10 @@
         {
           "type": "SYMBOL",
           "name": "spawn_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "send_statement"
         }
       ]
     },
@@ -723,6 +727,35 @@
           "content": {
             "type": "SYMBOL",
             "name": "call_expression"
+          }
+        }
+      ]
+    },
+    "send_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "SEND"
+        },
+        {
+          "type": "FIELD",
+          "name": "message",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "TO"
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression"
           }
         }
       ]

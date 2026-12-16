@@ -38,9 +38,43 @@ FUNC TEST()
               function: (identifier)
               (identifier))))))))
 
+==================
+SEND message to channel
+==================
 
+FUNC TEST()
+  SEND MESSAGE TO CHANNEL
 
+---
 
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (send_statement
+          message: (identifier)
+          target: (identifier))))))
+
+==================
+SEND arithmetic expression
+==================
+
+FUNC TEST()
+  SEND VALUE ADD 5 TO CHANNEL
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (send_statement
+          message: (binary_expression
+            left: (identifier)
+            right: (number))
+          target: (identifier))))))
 
 
 
