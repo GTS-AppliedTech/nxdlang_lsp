@@ -8,7 +8,7 @@ repository = "https://github.com/GTS-AppliedTech/nxdlang_lsp"
 
 [grammars.nxd]
 repository = "https://github.com/GTS-AppliedTech/nxdlang_lsp"
-rev = "19e65cabdf50243f6daa0f3e7520895e4583967e"
+rev = "27eac12e9150cd2027247e7bfea4ca58e95cd45b"
 
 [language_servers.nxdlang_lsp]
 name = "NXD Language Server"
