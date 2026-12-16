@@ -115,6 +115,7 @@ module.exports = grammar({
       $.pipeline_expression,
       $.list_literal,
       $.map_literal,
+      $.call_expression,
     ),
 
     list_literal: $ => seq(
@@ -157,6 +158,15 @@ module.exports = grammar({
 
     lowercase_name: $ => /[a-z_][a-z0-9_]*/,
 
+    call_expression: $ => seq(
+    field("function", $.identifier),
+    "(",
+    optional(seq(
+        $._expression,
+        repeat(seq(",", $._expression))
+    )),
+    ")"
+    ),
 
     binary_expression: $ => choice(
     prec.left(2, seq(

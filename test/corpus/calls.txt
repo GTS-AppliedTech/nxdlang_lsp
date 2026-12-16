@@ -1,0 +1,89 @@
+==================
+Function call without arguments
+==================
+
+FUNC TEST()
+  LET RESULT SET PROCESS()
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            function: (identifier)))))))
+
+==================
+Function call with one argument
+==================
+
+FUNC TEST()
+  LET RESULT SET PROCESS(VALUE)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            function: (identifier)
+            (identifier)))))))
+
+==================
+Function call with multiple arguments
+==================
+
+FUNC TEST()
+  LET RESULT SET CALCULATE(X, Y, 10)
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            function: (identifier)
+            (identifier)
+            (identifier)
+            (number)))))))
+
+==================
+Nested function calls
+==================
+
+FUNC TEST()
+  LET RESULT SET PROCESS(CALCULATE(X, Y))
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            function: (identifier)
+            (call_expression
+              function: (identifier)
+              (identifier)
+              (identifier))))))))
+
+
+
+
+
+              
