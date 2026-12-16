@@ -1,0 +1,98 @@
+==================
+MATCH with single CASE
+==================
+
+FUNC TEST()
+  MATCH VALUE
+    CASE 10
+      RETURN VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (match_statement
+          value: (identifier)
+          (case_clause
+            pattern: (number)
+            body: (block
+              (statement
+                (return_statement
+                  (identifier))))))))))
+
+==================
+MATCH with multiple CASE branches
+==================
+
+FUNC TEST()
+  MATCH VALUE
+    CASE 10
+      RETURN 100
+    CASE 20
+      RETURN 200
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (match_statement
+          value: (identifier)
+          (case_clause
+            pattern: (number)
+            body: (block
+              (statement
+                (return_statement
+                  (number)))))
+          (case_clause
+            pattern: (number)
+            body: (block
+              (statement
+                (return_statement
+                  (number))))))))))
+
+==================
+MATCH with OTHERWISE
+==================
+
+FUNC TEST()
+  MATCH VALUE
+    CASE 10
+      RETURN 100
+    CASE 20
+      RETURN 200
+    OTHERWISE
+      RETURN 0
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (match_statement
+          value: (identifier)
+          (case_clause
+            pattern: (number)
+            body: (block
+              (statement
+                (return_statement
+                  (number)))))
+          (case_clause
+            pattern: (number)
+            body: (block
+              (statement
+                (return_statement
+                  (number)))))
+          (otherwise_clause
+            body: (block
+              (statement
+                (return_statement
+                  (number))))))))))
+
