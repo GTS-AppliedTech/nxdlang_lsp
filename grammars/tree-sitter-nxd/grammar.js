@@ -81,6 +81,7 @@ module.exports = grammar({
       $.let_statement,
       $.const_statement,
       $.return_statement,
+      $.if_statement,
     ),
 
     let_statement: $ => seq(
@@ -100,6 +101,20 @@ module.exports = grammar({
     return_statement: $ => seq(
     "RETURN",
     $._expression,
+    ),
+
+    if_statement: $ => seq(
+    "IF",
+    field("condition", $._expression),
+    optional(":"),
+    $._newline,
+    field("consequence", $.block),
+    optional(seq(
+        "ELSE",
+        optional(":"),
+        $._newline,
+        field("alternative", $.block)
+    ))
     ),
 
     _expression: $ => choice(

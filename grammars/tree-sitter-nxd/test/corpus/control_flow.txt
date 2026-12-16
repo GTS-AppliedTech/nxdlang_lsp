@@ -1,0 +1,85 @@
+==================
+Basic IF statement
+==================
+
+FUNC TEST()
+  IF VALUE GT 10
+    RETURN VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (if_statement
+          condition: (comparison_expression
+            left: (identifier)
+            right: (number))
+          consequence: (block
+            (statement
+              (return_statement
+                (identifier)))))))))
+
+==================
+IF with ELSE branch
+==================
+
+FUNC TEST()
+  IF VALUE GT 10
+    RETURN VALUE
+  ELSE
+    RETURN 0
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (if_statement
+          condition: (comparison_expression
+            left: (identifier)
+            right: (number))
+          consequence: (block
+            (statement
+              (return_statement
+                (identifier))))
+          alternative: (block
+            (statement
+              (return_statement
+                (number)))))))))
+
+==================
+Nested IF statements
+==================
+
+FUNC TEST()
+  IF VALUE GT 10
+    IF VALUE LT 100
+      RETURN VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (if_statement
+          condition: (comparison_expression
+            left: (identifier)
+            right: (number))
+          consequence: (block
+            (statement
+              (if_statement
+                condition: (comparison_expression
+                  left: (identifier)
+                  right: (number))
+                consequence: (block
+                  (statement
+                    (return_statement
+                      (identifier))))))))))))
+
