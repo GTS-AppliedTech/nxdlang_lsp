@@ -226,6 +226,16 @@ module.exports = grammar({
     field("duration", $._expression)
     )),
 
+    task_expression: $ => seq(
+    "TASK",
+    "(",
+    optional(seq(
+        $._expression,
+        repeat(seq(",", $._expression))
+    )),
+    ")"
+    ),
+
     recv_expression: $ => prec.right(3, seq(
     "RECV",
     field("source", $._expression)
@@ -258,6 +268,7 @@ module.exports = grammar({
       $.ping_expression,
       $.esc_expression,
       $.timeout_expression,
+      $.task_expression,
     ),
 
     list_literal: $ => seq(
