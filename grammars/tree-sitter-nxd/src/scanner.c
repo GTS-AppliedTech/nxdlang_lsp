@@ -138,6 +138,11 @@ bool tree_sitter_nxd_external_scanner_scan(
     }
     }
 
+    // Only measure indentation at the beginning of a line.
+    if (!lexer->eof(lexer) && lexer->get_column(lexer) != 0) {
+        return false;
+    }
+    
     uint32_t current_indent =
         scanner->indent_stack[scanner->depth - 1];
 
