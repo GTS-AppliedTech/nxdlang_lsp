@@ -112,6 +112,7 @@ module.exports = grammar({
       $.unary_expression,
       $.comparison_expression,
       $.logical_expression,
+      $.pipeline_expression,
     ),
 
     binary_expression: $ => choice(
@@ -155,6 +156,12 @@ module.exports = grammar({
     field("left", $._expression),
     field("operator", choice("AND", "OR")),
     field("right", $._expression)
+    )),
+
+    pipeline_expression: $ => prec.left(-2, seq(
+    field("value", $._expression),
+    "PIPE",
+    field("function", $.identifier)
     )),
 
     number: $ => /\d+(\.\d+)?/,

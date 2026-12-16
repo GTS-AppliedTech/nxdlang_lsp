@@ -1,0 +1,67 @@
+==================
+Basic pipeline expression
+==================
+
+FUNC TEST()
+  LET RESULT SET VALUE PIPE PROCESS
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (pipeline_expression
+            value: (identifier)
+            function: (identifier)))))))
+
+==================
+Chained pipeline expressions
+==================
+
+FUNC TEST()
+  LET RESULT SET VALUE PIPE PROCESS PIPE TRANSFORM
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (pipeline_expression
+            value: (pipeline_expression
+              value: (identifier)
+              function: (identifier))
+            function: (identifier)))))))
+
+==================
+Logical expression before pipeline
+==================
+
+FUNC TEST()
+  LET RESULT SET true AND false PIPE PROCESS
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (pipeline_expression
+            value: (logical_expression
+              left: (boolean)
+              right: (boolean))
+            function: (identifier)))))))
+
+
+
+
