@@ -23,6 +23,7 @@ module.exports = grammar({
       $.function_declaration,
       $.struct_declaration,
       $.enum_declaration,
+      $.union_declaration,
     ),
 
     module_declaration: $ => seq(
@@ -88,6 +89,31 @@ module.exports = grammar({
     enum_variant: $ => seq(
     $.identifier,
     optional(",")
+    ),
+
+    union_declaration: $ => seq(
+    "TYPE",
+    field("name", $.identifier),
+    "UNION",
+    ":",
+    $._newline,
+    $._indent,
+    repeat1(seq(
+        $.union_variant,
+        repeat($._newline)
+    )),
+    $._dedent
+    ),
+
+    union_variant: $ => seq(
+    field("name", $.identifier),
+    "{",
+    repeat($._newline),
+    repeat(seq(
+        $.struct_field,
+        repeat($._newline)
+    )),
+    "}"
     ),
 
     block: $ => seq(
