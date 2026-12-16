@@ -1,0 +1,117 @@
+==================
+Basic TRY statement
+==================
+
+FUNC TEST()
+  TRY:
+    LET VALUE SET 10
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (try_statement
+          body: (block
+            (statement
+              (let_statement
+                (identifier)
+                (number)))))))))
+
+==================
+TRY with CATCH
+==================
+
+FUNC TEST()
+  TRY:
+    LET VALUE SET 10
+  CATCH:
+    RETURN 0
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (try_statement
+          body: (block
+            (statement
+              (let_statement
+                (identifier)
+                (number))))
+          (catch_clause
+            body: (block
+              (statement
+                (return_statement
+                  (number))))))))))
+
+==================
+TRY with FINALLY
+==================
+
+FUNC TEST()
+  TRY:
+    LET VALUE SET 10
+  FINALLY:
+    RETURN VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (try_statement
+          body: (block
+            (statement
+              (let_statement
+                (identifier)
+                (number))))
+          (finally_clause
+            body: (block
+              (statement
+                (return_statement
+                  (identifier))))))))))
+
+==================
+TRY with CATCH and FINALLY
+==================
+
+FUNC TEST()
+  TRY:
+    LET VALUE SET 10
+  CATCH:
+    LET VALUE SET 0
+  FINALLY:
+    RETURN VALUE
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (try_statement
+          body: (block
+            (statement
+              (let_statement
+                (identifier)
+                (number))))
+          (catch_clause
+            body: (block
+              (statement
+                (let_statement
+                  (identifier)
+                  (number)))))
+          (finally_clause
+            body: (block
+              (statement
+                (return_statement
+                  (identifier))))))))))
+
