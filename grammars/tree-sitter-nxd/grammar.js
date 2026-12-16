@@ -114,6 +114,7 @@ module.exports = grammar({
       $.logical_expression,
       $.pipeline_expression,
       $.list_literal,
+      $.map_literal,
     ),
 
     list_literal: $ => seq(
@@ -125,6 +126,37 @@ module.exports = grammar({
     )),
     "]"
     ),
+
+    map_literal: $ => seq(
+    "{",
+    repeat($._newline),
+    optional(seq(
+        $.map_entry,
+        repeat(seq(
+        choice(
+            seq(",", repeat($._newline)),
+            repeat1($._newline)
+        ),
+        $.map_entry
+        )),
+        optional(","),
+        repeat($._newline)
+    )),
+    "}"
+    ),
+
+    map_entry: $ => seq(
+    field("key", choice(
+        $.identifier,
+        $.lowercase_name,
+        $.string
+    )),
+    ":",
+    field("value", $._expression)
+    ),
+
+    lowercase_name: $ => /[a-z_][a-z0-9_]*/,
+
 
     binary_expression: $ => choice(
     prec.left(2, seq(

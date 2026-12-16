@@ -1,0 +1,143 @@
+==================
+Empty map literal
+==================
+
+FUNC TEST()
+  LET DATA SET {}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (map_literal))))))
+
+==================
+Map with uppercase key
+==================
+
+FUNC TEST()
+  LET DATA SET {COUNT: 10}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (map_literal
+            (map_entry
+              key: (identifier)
+              value: (number))))))))
+
+==================
+Map with lowercase and string keys
+==================
+
+FUNC TEST()
+  LET DATA SET {count: 10, "name": "NXD"}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (map_literal
+            (map_entry
+              key: (lowercase_name)
+              value: (number))
+            (map_entry
+              key: (string)
+              value: (string))))))))
+
+==================
+Map with trailing comma
+==================
+
+FUNC TEST()
+  LET DATA SET {COUNT: 10, NAME: "NXD",}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (map_literal
+            (map_entry
+              key: (identifier)
+              value: (number))
+            (map_entry
+              key: (identifier)
+              value: (string))))))))
+
+==================
+Multiline map with commas
+==================
+
+FUNC TEST()
+  LET DATA SET {
+    COUNT: 10,
+    NAME: "NXD",
+  }
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (map_literal
+            (map_entry
+              key: (identifier)
+              value: (number))
+            (map_entry
+              key: (identifier)
+              value: (string))))))))
+
+==================
+Multiline map without commas
+==================
+
+FUNC TEST()
+  LET DATA SET {
+    COUNT: 10
+    NAME: "NXD"
+  }
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (map_literal
+            (map_entry
+              key: (identifier)
+              value: (number))
+            (map_entry
+              key: (identifier)
+              value: (string))))))))
+
+
+
