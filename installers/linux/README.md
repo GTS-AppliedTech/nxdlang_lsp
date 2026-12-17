@@ -16,8 +16,10 @@ and Ubuntu 24.04.5 LTS.
 - Linux x86_64
 - Bash
 - Python 3 (required by the Sublime Text installer)
-- The nxdlang_lsp repository with release assets
-- Neovim 0.11+ or Sublime Text 4, depending on your editor
+- The nxdlang_lsp repository
+- Linux release assets when installing the language server
+  using installers/linux/lsp.sh
+- Neovim 0.11+, Sublime Text 4, or Zed 1.33+, depending on your editor
 
 ## 1. Install the NXD Language Server
 
@@ -144,18 +146,109 @@ The active server should be:
 nxdlang_lsp
 ```
 
-## 4. Install Only What You Need
+## 4. Install Zed Integration
 
-The language server is editor-neutral.
+The NXD Zed extension provides:
 
-Neovim users do not need Sublime Text.
+- Tree-sitter syntax highlighting
+- Function and keyword recognition
+- Bracket matching
+- Document outline support
+- LSP diagnostics
+- Hover information
+- Code completion
 
-Sublime Text users do not need Neovim.
+### Requirements
 
-Developers using both editors install the standalone
-language server once, then run both editor installers.
+- Zed 1.33 or compatible version
+- Installed nxdlang_lsp executable
+- Rustup-managed Rust toolchain
+- wasm32-wasip2 Rust target
 
-## 5. Troubleshooting
+The system Rust compiler does not need to be replaced.
+
+### Automated Environment Setup
+
+From the repository root:
+
+```bash
+bash installers/linux/zed.sh
+```
+
+The setup script:
+
+1. Verifies Linux x86_64 compatibility.
+2. Checks that Zed and nxdlang_lsp are installed.
+3. Validates the extension source files.
+4. Verifies Rustup and wasm32-wasip2.
+5. Launches Zed with Rustup prioritized.
+
+### Complete Extension Installation
+
+In Zed:
+
+1. Open the command palette with Ctrl+Shift+P.
+2. Run `zed: install dev extension`.
+3. Select the repository's `editors/zed` directory.
+4. Wait for extension compilation to complete.
+5. Close Zed and reopen it normally.
+
+### Verify Zed
+
+Open an `.nxd` file.
+
+Confirm that:
+
+- NXD syntax highlighting works.
+- Function declarations are recognized.
+- Error diagnostics appear.
+- Hover information works.
+- Code completion works.
+
+For detailed manual installation instructions, see:
+
+`editor-configs/zed/README.md`
+
+### Notes
+
+This script prepares the development-extension environment.
+
+It does not automatically install the extension or modify
+Zed's internal configuration directories.
+
+The integration was validated on Fedora 44 using Zed 1.33.0.
+
+Ubuntu verification is still pending.
+
+
+## 5. Install Only What You Need
+
+The NXD Language Server is editor-neutral.
+
+Neovim, Sublime Text, and Zed integrations can be installed
+independently.
+
+Install the standalone language server once:
+
+```bash
+bash installers/linux/lsp.sh
+```
+
+Then install only the editor integrations you use:
+
+| Editor | Installer |
+|--------|-----------|
+| Neovim | `installers/linux/neovim.sh` |
+| Sublime Text | `installers/linux/sublime.sh` |
+| Zed | `installers/linux/zed.sh` |
+
+The Zed installer prepares the development-extension
+environment. Extension installation is completed through Zed.
+
+Installing one editor integration does not require installing
+the others.
+
+## 6. Troubleshooting
 
 ### Language server not found
 
