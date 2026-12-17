@@ -1,0 +1,19 @@
+name = "nxd"
+version = "0.1.0"
+author = "GTS Applied Technologies"
+display-name = "NXD Language"
+description = "NXD language server integration for Lapce"
+repository = "https://github.com/GTS-AppliedTech/nxdlang_lsp"
+wasm = "bin/nxd.wasm"
+
+[activation]
+language = []
+workspace-contains = ["**/*.nxd"]
+
+[config."lsp.serverPath"]
+default = "nxdlang_lsp"
+description = "Path to the NXD language server executable"
+
+[config."lsp.serverArgs"]
+default = []
+description = "Arguments passed to the NXD language server"

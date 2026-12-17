@@ -25,3 +25,6 @@
 /editors/zed/target/
 /editors/zed/grammars/
 /editors/zed/*.wasm
+
+# Lapce Volt generated artifacts
+/editors/lapce/target/
