@@ -1,0 +1,19 @@
+# NXD language configuration for Helix
+# Paths are populated by the Linux installer.
+
+[[language]]
+name = "nxd"
+scope = "source.nxd"
+file-types = ["nxd"]
+roots = []
+comment-token = "//"
+indent = { tab-width = 4, unit = "    " }
+grammar = "nxd"
+language-servers = ["nxdlang_lsp"]
+
+[[grammar]]
+name = "nxd"
+source = { path = "__NXD_GRAMMAR_PATH__" }
+
+[language-server.nxdlang_lsp]
+command = "__NXD_LSP_PATH__"
