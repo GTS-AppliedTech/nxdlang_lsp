@@ -28,3 +28,6 @@
 
 # Lapce Volt generated artifacts
 /editors/lapce/target/
+
+# Pulsar LSP adapter dependencies
+/editors/pulsar-ide-nxd/node_modules/

@@ -19,7 +19,7 @@ and Ubuntu 24.04.5 LTS.
 - The nxdlang_lsp repository
 - Linux release assets when installing the language server
   using installers/linux/lsp.sh
-- Neovim 0.11+, Helix 25.07.1, Sublime Text 4, or Zed 1.33+, depending on your editor
+- Neovim 0.11+, Helix 25.07.1+, Sublime Text 4, Pulsar 1.133.1, or Zed 1.33+, depending on your editor
 
 ## 1. Install the NXD Language Server
 
@@ -308,8 +308,149 @@ For additional details, see:
 
 `editors/helix/README.md`
 
+## 6. Install Pulsar Integration
 
-## 6. Install Only What You Need
+NXD supports Pulsar through two complementary packages:
+
+- `language-nxd`: Tree-sitter syntax highlighting, language recognition,
+  structural navigation, and code folding.
+- `pulsar-ide-nxd`: Language Server Protocol integration for diagnostics,
+  hover information, and code completion.
+
+### Requirements
+
+- Linux x86_64
+- Pulsar 1.133.1 or compatible version
+- Node.js and npm
+- Installed `nxdlang_lsp` executable
+- The NXD Language Server repository
+
+### Automated Installation
+
+From the repository root:
+
+```bash
+bash installers/linux/pulsar.sh
+```
+
+The installer:
+
+1. Verifies platform compatibility and prerequisites.
+2. Checks the NXD language server executable.
+3. Validates both Pulsar package directories.
+4. Preserves existing package installations.
+5. Installs LSP adapter dependencies using `npm ci`.
+6. Links both packages into `~/.pulsar/packages/`.
+7. Reports npm dependency security findings.
+8. Displays instructions for installing additional UI packages.
+9. Verifies package registration.
+
+The installer uses symbolic links to the repository.
+
+**Do not move or delete the repository after installation**, because
+doing so would break those links.
+
+The installer does not modify Pulsar's system installation.
+
+### Additional UI Packages
+
+For full LSP functionality, install:
+
+```bash
+pulsar --package install atom-ide-datatip linter linter-ui-default
+```
+
+These packages provide:
+
+- Hover information
+- Diagnostic reporting
+- Diagnostic markers and messages
+
+Pulsar's built-in `autocomplete-plus` package provides completion.
+
+Restart Pulsar after installing the packages.
+
+### Verify Installation
+
+Run:
+
+```bash
+pulsar --package list
+```
+
+Confirm both packages are listed:
+
+```text
+language-nxd@0.1.0
+pulsar-ide-nxd@0.1.0
+```
+
+Open an NXD source file:
+
+```bash
+pulsar example.nxd
+```
+
+Verify:
+
+- NXD file recognition
+- Syntax highlighting
+- Function and module navigation
+- LSP diagnostics
+- Hover information
+- Code completion
+
+### Known Limitations
+
+- Syntax highlighting is functional but not yet comprehensive.
+- Code folding is partially functional and may display unexpected
+  inline content.
+- The LSP adapter currently resolves `nxdlang_lsp` through PATH.
+- The installer does not automatically install third-party UI packages.
+- Existing installations are preserved rather than automatically updated.
+
+### Dependency Security
+
+The Pulsar LSP adapter uses
+`@savetheclocktower/atom-languageclient`.
+
+During initial testing, its dependency tree reported eight npm
+vulnerabilities:
+
+- Six moderate severity
+- Two high severity
+
+Affected dependencies included `dompurify`, `marked`, `glob`,
+and `minimatch`.
+
+These findings have not yet been resolved.
+
+The installer reports the current npm audit results but does not
+automatically modify dependency versions.
+
+Review:
+
+```bash
+cd editors/pulsar-ide-nxd
+npm audit --omit=dev
+```
+
+### Compatibility
+
+The integration was verified on Fedora 44 with Pulsar 1.133.1.
+
+The Linux installer was tested against an existing installation
+and in an isolated fresh-installation environment.
+
+Ubuntu and Windows verification remain pending.
+
+For additional documentation, see:
+
+- `editors/pulsar/README.md`
+- `editors/pulsar-ide-nxd/README.md`
+
+
+## 7. Install Only What You Need
 
 The NXD Language Server is editor-neutral.
 
@@ -330,6 +471,7 @@ Then install only the editor integrations you use:
 | Sublime Text | `installers/linux/sublime.sh` |
 | Zed | `installers/linux/zed.sh` |
 | Helix | `installers/linux/helix.sh` |
+| Pulsar | `installers/linux/pulsar.sh` |
 
 The Zed installer prepares the development-extension
 environment. Extension installation is completed through Zed.
@@ -337,7 +479,7 @@ environment. Extension installation is completed through Zed.
 Installing one editor integration does not require installing
 the others.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 ### Language server not found
 

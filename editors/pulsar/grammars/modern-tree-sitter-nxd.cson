@@ -1,0 +1,20 @@
+name: 'NXD'
+scopeName: 'source.nxd'
+type: 'modern-tree-sitter'
+parser: 'tree-sitter-nxd'
+
+injectionRegex: '^(nxd|NXD)$'
+
+fileTypes: [
+  'nxd'
+]
+
+comments:
+  start: '// '
+
+treeSitter:
+  grammar: 'tree-sitter-nxd/tree-sitter-nxd.wasm'
+  highlightsQuery: 'tree-sitter-nxd/queries/highlights.scm'
+  tagsQuery: 'tree-sitter-nxd/queries/tags.scm'
+  foldsQuery: 'tree-sitter-nxd/queries/folds.scm'
+  indentsQuery: 'tree-sitter-nxd/queries/indents.scm'
