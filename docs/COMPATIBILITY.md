@@ -50,15 +50,41 @@ Successful compilation alone does not qualify as verification.
 The following editors have been used or investigated during
 NXD development.
 
-| Editor | Linux | Windows | Notes |
-|--------|-------|---------|-------|
+| Editor | Linux x86_64 | Windows x86_64 MSVC | Notes |
+|--------|--------------|---------------------|-------|
 | Visual Studio Code | ✅ | ✅ | Official NXD extension |
-| Neovim | ✅ | ⬜ | LSP integration |
-| Sublime Text | ✅ | ⬜ | LSP integration |
+| Neovim | ✅ | ✅ | LSP integration |
+| Sublime Text | ✅ | ✅ | LSP integration |
 | Zed | ✅ | ⬜ | LSP integration |
 | Helix | ✅ | ⬜ | LSP integration |
 | Pulsar | ✅ | ⬜ | LSP integration |
 | Lapce | ⚠️ | ⬜ | Experimental integration |
+
+## Maintainer Verification History
+
+The following integrations have been tested directly by the
+NXD maintainer.
+
+Verification includes language server startup, diagnostics,
+and completion.
+
+Results are specific to the operating system, architecture,
+editor, and LSP version recorded in the verification table below.
+
+Successful verification of one version does not automatically
+establish compatibility with subsequent releases.
+
+### Verified Editor Integrations
+
+| Editor | Operating System | Architecture / Toolchain | LSP Versions | Status |
+|--------|------------------|--------------------------|--------------|--------|
+| Sublime Text | Ubuntu Linux | x86_64 GNU | v0.1.0, v0.2.0 | ✅ |
+| Sublime Text | Windows | x86_64 MSVC | v0.1.0 | ✅ |
+| Helix | Fedora Linux | x86_64 GNU | v0.1.0, v0.2.0 | ✅ |
+| Pulsar | Fedora Linux | x86_64 GNU | v0.1.0, v0.2.0 | ✅ |
+| Zed | Fedora Linux | x86_64 GNU | v0.1.0, v0.2.0 | ✅ |
+| Neovim | Fedora Linux | x86_64 GNU | v0.1.0, v0.2.0 | ✅ |
+| Neovim | Windows | x86_64 MSVC | v0.1.0 | ✅ |
 
 ### Editor Verification Requirements
 
