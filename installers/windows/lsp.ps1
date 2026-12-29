@@ -1,12 +1,52 @@
 # NXD Language Server Installer
-# Windows x64
+# Windows x86_64 and i686 (MSVC/GNU)
+
+param(
+    [ValidateSet("x86_64", "i686")]
+    [string]$Architecture,
+
+    [ValidateSet("MSVC", "GNU")]
+    [string]$Toolchain = "MSVC"
+)
 
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $ReleaseDir = Join-Path $RepoRoot "release"
 
-$Archive = Join-Path $ReleaseDir "nxdlang_lsp-windows-x86_64.zip"
+# Detect native Windows architecture unless overridden
+if (-not $Architecture) {
+    if ([Environment]::Is64BitOperatingSystem) {
+        $Architecture = "x86_64"
+    }
+    else {
+        $Architecture = "i686"
+    }
+}
+
+# Prevent incompatible architecture overrides
+if ($Architecture -eq "x86_64" -and
+    -not [Environment]::Is64BitOperatingSystem) {
+    throw "Cannot install x86_64 binary on 32-bit Windows."
+}
+
+# Select the matching published release archive
+switch ("$Architecture-$Toolchain") {
+    "x86_64-MSVC" {
+        $ArchiveName = "nxdlang_lsp-windows-x86_64_msvc.zip"
+    }
+    "x86_64-GNU" {
+        $ArchiveName = "nxdlang_lsp-windows-x86_64_gnu.zip"
+    }
+    "i686-MSVC" {
+        $ArchiveName = "nxdlang_lsp-i686-windows-msvc.zip"
+    }
+    "i686-GNU" {
+        $ArchiveName = "nxdlang_lsp-i686-windows-gnu.zip"
+    }
+}
+
+$Archive = Join-Path $ReleaseDir $ArchiveName
 $ChecksumFile = Join-Path $ReleaseDir "SHA256SUMS"
 
 $InstallDir = Join-Path $HOME ".local\bin"
@@ -14,14 +54,9 @@ $Binary = Join-Path $InstallDir "nxdlang_lsp.exe"
 
 Write-Host "======================================"
 Write-Host "NXD Language Server Installer"
-Write-Host "Windows x64"
+Write-Host "Windows $Architecture ($Toolchain)"
 Write-Host "======================================"
 
-# Verify platform
-if (-not [Environment]::Is64BitOperatingSystem -or
-    $env:PROCESSOR_ARCHITECTURE -ne "AMD64") {
-    throw "Unsupported platform. Windows x64 required."
-}
 
 # Verify release files
 if (-not (Test-Path $Archive)) {
@@ -36,7 +71,9 @@ if (-not (Test-Path $ChecksumFile)) {
 Write-Host "Verifying SHA-256 checksum..."
 
 $ChecksumLine = Get-Content $ChecksumFile |
-    Where-Object { $_ -match "nxdlang_lsp-windows-x86_64.zip" } |
+    Where-Object {
+        $_.Trim() -match "^[a-fA-F0-9]{64}\s+\*?$([regex]::Escape($ArchiveName))$"
+    } |
     Select-Object -First 1
 
 if (-not $ChecksumLine) {

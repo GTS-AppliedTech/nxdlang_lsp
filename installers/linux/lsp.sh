@@ -2,13 +2,51 @@
 set -euo pipefail
 
 # NXD Language Server installer
-# Linux x86_64
+# Linux x86_64, ARM64, and i686
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 RELEASE_DIR="$REPO_ROOT/release"
 
-ARCHIVE="nxdlang_lsp-linux-x86_64.tar.gz"
+case "$(uname -m)" in
+    x86_64)
+        ARCH="x86_64"
+        ;;
+    aarch64|arm64)
+        ARCH="aarch64"
+        ;;
+    i386|i486|i586|i686)
+        ARCH="i686"
+        ;;
+    *)
+        echo "ERROR: Unsupported Linux architecture: $(uname -m)"
+        exit 1
+        ;;
+esac
+
+# Verify operating system
+if [[ "$(uname -s)" != "Linux" ]]; then
+    echo "ERROR: This installer supports Linux only."
+    exit 1
+fi
+
+# Select release archive
+case "$(uname -m)" in
+    x86_64)
+        ARCHIVE="nxdlang_lsp-linux-x86_64.tar.gz"
+        ;;
+    aarch64|arm64)
+        ARCHIVE="nxdlang_lsp-aarch64-linux-gnu.tar.gz"
+        ;;
+    i386|i486|i586|i686)
+        ARCHIVE="nxdlang_lsp-i686-linux-gnu.tar.gz"
+        ;;
+    *)
+        echo "ERROR: Unsupported Linux architecture: $(uname -m)"
+        exit 1
+        ;;
+esac
+
 DEST="$HOME/.local/bin"
 BINARY="$DEST/nxdlang_lsp"
 
@@ -17,7 +55,7 @@ echo "NXD Language Server Installer"
 echo "======================================"
 
 # Verify platform
-if [[ "$(uname -s)" != "Linux" || "$(uname -m)" != "x86_64" ]]; then
+if [[ "$(uname -s)" != "Linux" ]]; then
     echo "ERROR: Unsupported platform."
     exit 1
 fi
