@@ -5,15 +5,25 @@ and its editor integrations on Linux.
 
 ## Supported Platforms
 
-- Fedora Linux x86_64
-- Ubuntu Linux x86_64
+The NXD Language Server provides Linux binaries for:
+
+- x86_64
+- ARM64 (aarch64)
+- i686
+
+Native runtime verification currently covers Linux x86_64.
+
+The additional architectures are available for community testing.
+
+See the [NXD Compatibility Matrix](../../docs/COMPATIBILITY.md)
+for verified platform and editor combinations.
 
 The standalone language server has been tested on Fedora 44
 and Ubuntu 24.04.5 LTS.
 
 ## Requirements
 
-- Linux x86_64
+- Linux on a supported LSP binary architecture
 - Bash
 - Python 3 (required by the Sublime Text installer)
 - The nxdlang_lsp repository
@@ -50,10 +60,14 @@ Expected location:
 ~/.local/bin/nxdlang_lsp
 ```
 
-The installer currently requires:
+The installer requires `release/SHA256SUMS` and the archive
+matching the current architecture:
 
-- release/nxdlang_lsp-linux-x86_64.tar.gz
-- release/SHA256SUMS
+| Architecture | Required archive |
+|--------------|------------------|
+| x86_64 | `release/nxdlang_lsp-linux-x86_64.tar.gz` |
+| ARM64 | `release/nxdlang_lsp-aarch64-linux-gnu.tar.gz` |
+| i686 | `release/nxdlang_lsp-i686-linux-gnu.tar.gz` |
 
 Automatic downloads are not yet supported.
 
@@ -177,7 +191,7 @@ bash installers/linux/zed.sh
 
 The setup script:
 
-1. Verifies Linux x86_64 compatibility.
+1. Verifies the Linux operating system.
 2. Checks that Zed and nxdlang_lsp are installed.
 3. Validates the extension source files.
 4. Verifies Rustup and wasm32-wasip2.
@@ -218,7 +232,7 @@ Zed's internal configuration directories.
 
 The integration was validated on Fedora 44 using Zed 1.33.0.
 
-Ubuntu verification is still pending.
+Ubuntu verification is pending.
 
 
 ## 5. Install Helix Integration
@@ -251,7 +265,7 @@ bash installers/linux/helix.sh
 
 The installer:
 
-1. Verifies Linux x86_64 compatibility.
+1. Verifies the Linux operating system.
 2. Checks required tools and NXD source files.
 3. Locates the NXD language server.
 4. Compiles the NXD Tree-sitter parser using GCC.
@@ -319,7 +333,7 @@ NXD supports Pulsar through two complementary packages:
 
 ### Requirements
 
-- Linux x86_64
+- Linux with a compatible Pulsar installation.
 - Pulsar 1.133.1 or compatible version
 - Node.js and npm
 - Installed `nxdlang_lsp` executable
@@ -442,7 +456,7 @@ The integration was verified on Fedora 44 with Pulsar 1.133.1.
 The Linux installer was tested against an existing installation
 and in an isolated fresh-installation environment.
 
-Ubuntu and Windows verification remain pending.
+Ubuntu verification is pending.
 
 For additional documentation, see:
 
@@ -454,7 +468,7 @@ For additional documentation, see:
 
 The NXD Language Server is editor-neutral.
 
-Neovim, Sublime Text, Zed, and Helix integrations can be installed
+Neovim, Sublime Text, Zed, Pulsar, and Helix integrations can be installed
 independently.
 
 Install the standalone language server once:

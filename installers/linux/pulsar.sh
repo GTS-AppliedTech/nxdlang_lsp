@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # NXD Pulsar Integration Setup
-# Linux x86_64
+# Linux
 #
 # Installs the NXD Tree-sitter and LSP packages using symlinks.
 # Preserves existing Pulsar packages and system files.
@@ -18,10 +18,9 @@ echo "======================================"
 echo "NXD Pulsar Integration Setup"
 echo "======================================"
 
-# Verify platform
-if [[ "$(uname -s)" != "Linux" ||
-      "$(uname -m)" != "x86_64" ]]; then
-    echo "ERROR: Unsupported platform."
+# Verify operating system
+if [[ "$(uname -s)" != "Linux" ]]; then
+    echo "ERROR: This installer supports Linux only."
     exit 1
 fi
 

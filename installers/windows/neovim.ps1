@@ -1,5 +1,5 @@
 # NXD Neovim Integration Installer
-# Windows x64
+# Windows x86_64 and i686
 
 $ErrorActionPreference = "Stop"
 
@@ -16,7 +16,7 @@ else {
 
 Write-Host "======================================"
 Write-Host "NXD Neovim Integration Installer"
-Write-Host "Windows x64"
+Write-Host "Windows"
 Write-Host "======================================"
 
 # Check prerequisites

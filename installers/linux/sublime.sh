@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # NXD Sublime Text integration installer
-# Linux x86_64
+# Linux
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"

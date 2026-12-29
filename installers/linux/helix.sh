@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # NXD Helix Integration Setup
-# Linux x86_64
+# Linux
 #
 # Installs the NXD Tree-sitter parser and Helix queries.
 # Preserves existing Helix configuration.
@@ -21,10 +21,9 @@ echo "======================================"
 echo "NXD Helix Integration Setup"
 echo "======================================"
 
-# Verify platform
-if [[ "$(uname -s)" != "Linux" ||
-      "$(uname -m)" != "x86_64" ]]; then
-    echo "ERROR: Unsupported platform."
+# Verify operating system
+if [[ "$(uname -s)" != "Linux" ]]; then
+    echo "ERROR: This installer supports Linux only."
     exit 1
 fi
 

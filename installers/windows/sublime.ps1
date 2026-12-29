@@ -1,5 +1,5 @@
 # NXD Sublime Text Integration Installer
-# Windows 11 x64
+# Windows 11 x64 and i686
 
 $ErrorActionPreference = "Stop"
 
@@ -22,7 +22,7 @@ $SettingsPath = Join-Path $Dest "LSP.sublime-settings"
 
 Write-Host "======================================"
 Write-Host "NXD Sublime Text Integration Installer"
-Write-Host "Windows x64"
+Write-Host "Windows"
 Write-Host "======================================"
 
 # Verify language server

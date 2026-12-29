@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # NXD Zed Integration Setup
-# Linux x86_64
+# Linux
 #
 # Prepares Zed for local development-extension installation.
 # Does not modify system Rust or existing Zed settings.
@@ -16,10 +16,9 @@ echo "======================================"
 echo "NXD Zed Integration Setup"
 echo "======================================"
 
-# Verify platform
-if [[ "$(uname -s)" != "Linux" ||
-      "$(uname -m)" != "x86_64" ]]; then
-    echo "ERROR: Unsupported platform."
+# Verify operating system
+if [[ "$(uname -s)" != "Linux" ]]; then
+    echo "ERROR: This installer supports Linux only."
     exit 1
 fi
 

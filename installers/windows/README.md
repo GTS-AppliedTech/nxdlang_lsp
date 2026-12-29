@@ -3,17 +3,30 @@
 Automated installation scripts for the NXD Language Server
 and its editor integrations on Windows.
 
-## Supported Platform
+## Supported Platforms
 
-- Windows 11 x64
-- PowerShell
-- Neovim 0.11+ or Sublime Text 4
+The NXD Language Server provides Windows binaries for:
 
-The standalone language server has been tested on Windows 11 x64.
+- x86_64 MSVC
+- x86_64 GNU
+- i686 MSVC
+- i686 GNU
+
+The installer automatically selects the native architecture
+and defaults to MSVC.
+
+Architecture and toolchain overrides are available.
+
+Native runtime verification currently covers Windows 11
+x86_64 MSVC. Other targets are available for community testing.
+
+See the [NXD Compatibility Matrix](../../docs/COMPATIBILITY.md)
+for verified platform and editor combinations.
+
 
 ## Requirements
 
-- Windows 11 x64
+- Windows with a supported x86_64 or i686 architecture
 - PowerShell
 - nxdlang_lsp repository with release assets
 - Neovim or Sublime Text, depending on your editor
@@ -29,7 +42,7 @@ From the repository root:
 
 The installer:
 
-1. Verifies Windows x64 compatibility.
+1. Detects the native Windows architecture.
 2. Locates the Windows release archive.
 3. Verifies its SHA-256 checksum.
 4. Backs up an existing executable.
@@ -39,10 +52,15 @@ The installer:
 %USERPROFILE%\.local\bin\
 ```
 
-The installer currently requires:
+The installer requires `release/SHA256SUMS` and the archive
+corresponding to the selected architecture and toolchain.
 
-- release/nxdlang_lsp-windows-x86_64.zip
-- release/SHA256SUMS
+| Architecture | Toolchain | Release archive |
+|---|---|---|
+| x86_64 | MSVC | `nxdlang_lsp-windows-x86_64_msvc.zip` |
+| x86_64 | GNU | `nxdlang_lsp-windows-x86_64_gnu.zip` |
+| i686 | MSVC | `nxdlang_lsp-i686-windows-msvc.zip` |
+| i686 | GNU | `nxdlang_lsp-i686-windows-gnu.zip` |
 
 Automatic downloads are not yet supported.
 
@@ -63,6 +81,22 @@ Verify installation:
 
 ```powershell
 Get-Command nxdlang_lsp.exe
+```
+### Architecture and Toolchain Selection
+
+Default installation:
+
+```powershell
+.\installers\windows\lsp.ps1
+```
+```powershell
+.\installers\windows\lsp.ps1 -Toolchain GNU
+```
+```powershell
+.\installers\windows\lsp.ps1 -Architecture i686
+```
+```powershell
+.\installers\windows\lsp.ps1 -Architecture i686 -Toolchain GNU
 ```
 
 ## 2. Install Sublime Text Integration
@@ -212,7 +246,8 @@ Manual configuration files and instructions are available in:
 
 ## 7. Current Limitations
 
-- Windows x64 only.
+- Native installation has only been verified on Windows x86_64 MSVC.
+- i686 and Windows GNU targets require additional community validation.
 - Automatic release downloads are not implemented.
 - PATH must currently be configured separately.
 - Uninstall commands are not implemented.
