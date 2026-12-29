@@ -64,3 +64,8 @@ The compiler remains responsible for language semantics, while
              │ Helix                   │
              └─────────────────────────┘
 ```
+
+## Compatibility
+
+See [Platform and Editor Compatibility](docs/COMPATIBILITY.md)
+for verified platforms, supported editors, and community testing.
