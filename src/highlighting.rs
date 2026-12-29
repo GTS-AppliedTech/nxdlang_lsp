@@ -108,4 +108,3 @@ pub fn nxd_semantic_tokens(source: &str) -> SemanticTokens {
 #[cfg(test)]
 #[path = "highlighting_tests.rs"]
 mod tests;
-

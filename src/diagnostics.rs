@@ -51,4 +51,3 @@ pub fn language_diagnostic_to_lsp(diagnostic: &LanguageDiagnostic, source: &str)
 #[cfg(test)]
 #[path = "diagnostics_tests.rs"]
 mod tests;
-
