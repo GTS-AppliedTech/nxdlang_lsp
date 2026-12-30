@@ -19,6 +19,14 @@ if ! command -v nvim >/dev/null 2>&1; then
     exit 1
 fi
 
+# Require Neovim 0.11 or newer
+if ! nvim --headless --clean \
+    '+lua if vim.fn.has("nvim-0.11") == 0 then vim.cmd("cquit 1") end' \
+    '+qa' >/dev/null 2>&1; then
+    echo "ERROR: NXD integration requires Neovim 0.11 or newer."
+    exit 1
+fi
+
 if ! command -v nxdlang_lsp >/dev/null 2>&1; then
     echo "ERROR: Install nxdlang_lsp first."
     exit 1
